@@ -623,7 +623,7 @@ GET /api/v1/admin/stats
 | ![423][h-423] | `ACCOUNT_LOCKED` |
 | ![429][h-429] | `RATE_LIMITED` |
 | ![500][h-500] | `INTERNAL_ERROR` |
-| ![503][h-503] | `UPSTREAM_UNAVAILABLE` |
+| ![503][h-503] | `UPSTREAM_UNAVAILABLE` `PORTAL_DISABLED` |
 | ![504][h-504] | `UPSTREAM_TIMEOUT` |
 
 

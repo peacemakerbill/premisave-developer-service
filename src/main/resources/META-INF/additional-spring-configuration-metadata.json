@@ -104,6 +104,29 @@
       "type": "java.lang.String",
       "description": "Password of the second administrator. It must meet the password rules. It is hashed before it is stored and never logged. Remove it from the .env file once the account exists.",
       "defaultValue": ""
+    },
+    {
+      "name": "email.support",
+      "type": "java.lang.String",
+      "description": "Support address shown in the footer of every email. The same SUPPORT_EMAIL setting the auth service uses.",
+      "defaultValue": "thepeacemakerske@gmail.com"
+    },
+    {
+      "name": "feature.developer-portal",
+      "type": "java.lang.Boolean",
+      "description": "Shows the developer portal: its sign in page, its dashboard and every endpoint. Off, none of it can be reached. A Premisave administrator can change it from the app, and a saved value wins until it is reset. Set with DEVELOPER_PORTAL_ENABLED.",
+      "defaultValue": true
+    },
+    {
+      "name": "platform.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Base64 secret that verifies the Premisave sign in token an administrator sends from the app to switch the developer portal on and off. Must match JWT_SECRET of the auth and wallet services."
+    },
+    {
+      "name": "platform.jwt.admin-roles",
+      "type": "java.lang.String",
+      "description": "Comma-separated Premisave roles allowed to switch the developer portal on and off from the app.",
+      "defaultValue": "ADMIN"
     }
   ]
 }

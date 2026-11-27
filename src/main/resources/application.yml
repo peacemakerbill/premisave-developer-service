@@ -40,6 +40,19 @@ spring:
 email:
   support: ${SUPPORT_EMAIL:thepeacemakerske@gmail.com}
 
+# The developer portal: its sign in page, its dashboard and every endpoint. A Premisave administrator switches it on and off
+# from the Services screen of the app; a value saved there wins over this one until it is reset. On unless set to false.
+feature:
+  developer-portal: ${DEVELOPER_PORTAL_ENABLED:true}
+
+# Premisave sign in (lets an administrator in the Premisave app switch the developer portal on and off). The developer
+# portal has its own accounts and token, so this is used for that one switch only.
+platform:
+  jwt:
+    # Must match JWT_SECRET of the auth and wallet services. With no secret nobody can switch the portal from the app.
+    secret: ${JWT_SECRET:}
+    admin-roles: ${PLATFORM_ADMIN_ROLES:ADMIN}
+
 developer:
   jwt:
     secret: ${DEVELOPER_JWT_SECRET}

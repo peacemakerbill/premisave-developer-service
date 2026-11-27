@@ -702,6 +702,28 @@ In this service's `.env`:
 | `API_KEY_PEPPER` | Hashes the API keys |
 | `WALLET_SERVICE_URL` | Where payments are forwarded |
 
+### Showing and hiding the portal
+
+A Premisave administrator can switch the whole developer portal off from the app: **Admin, Settings, Services, Developer portal**. Off means the sign in page, the dashboard and every endpoint are unreachable. The app hides the entry points and sends anyone who opens a developer link back to the start. On is the default, so nothing changes until someone flips it.
+
+| What | Behaviour while the portal is off |
+| --- | --- |
+| `/api/v1/**`, the portal API, including sign in, sign up, social sign in, password reset and every admin call | `503 PORTAL_DISABLED` with the message "The developer portal is switched off for now. Please try again later." The check runs before the sign in check, so nobody can tell whether a token is good |
+| `/v1/**`, the payments API businesses call with an API key | The same `503 PORTAL_DISABLED`. Businesses using the API are refused until it is switched on again |
+| `/platform/v1/**`, the status call and the switch | Still answer. They are how it is switched back on |
+| `/internal/**`, the wallet's service to service calls | Still answer with the internal key. They are not part of the portal anyone can reach |
+
+Accounts, apps and keys are kept. Nothing is deleted, and everything works again the moment the switch is turned on.
+
+| Call | Who | Notes |
+| --- | --- | --- |
+| `GET /platform/v1/developer-portal` | Anyone | `{ "enabled": true }`. The app asks it when it opens and every two minutes, to decide whether to show the portal |
+| `GET /platform/v1/settings` | A Premisave administrator | The switch in the same shape the other services list their settings |
+| `PUT /platform/v1/settings/feature.developer-portal` | A Premisave administrator | Body `{ "value": "false" }` or `"true"` |
+| `DELETE /platform/v1/settings/feature.developer-portal` | A Premisave administrator | Goes back to `DEVELOPER_PORTAL_ENABLED` from `.env` |
+
+The administrator calls carry the **Premisave** sign in token (not a developer token), which this service verifies with `JWT_SECRET`, the same secret as the auth and wallet services. Only the roles in `PLATFORM_ADMIN_ROLES` (default `ADMIN`) may use them. Without `JWT_SECRET` nobody can switch the portal from the app, and the answer says so. The saved value lives in the `runtime_settings` collection and is read at most every five seconds, so every running copy of the service follows a change within moments. If the database does not answer, the last known value stays.
+
 ### Signing and tokens
 
 This service does **not** accept the auth-service token. A developer has an account here, signs in with `POST /api/v1/auth/login` and gets a token signed with `DEVELOPER_JWT_SECRET`. The app keeps it in secure storage under `ps_developer_token`, apart from the person sign in, sends it only to this service, and has no refresh: an expired token means signing in again.
@@ -812,7 +834,10 @@ All settings live in `.env.example` and `src/main/resources/application.yml`.
 | `DEVELOPER_SEED_ADMINS_ENABLED` | Creates two administrators at startup from the settings below when none exists. Default `true`; `false` switches it off. See [Roles and Administration](#roles-and-administration) |
 | `DEVELOPER_SEED_ADMIN1_EMAIL`, `_FIRST_NAME`, `_LAST_NAME`, `_PASSWORD` | The first administrator to create |
 | `DEVELOPER_SEED_ADMIN2_EMAIL`, `_FIRST_NAME`, `_LAST_NAME`, `_PASSWORD` | The second administrator to create |
-| `DEVELOPER_PORTAL_ORIGINS` | Browser origins allowed to call `/api/v1`, comma separated. `/v1` is never opened to browsers |
+| `DEVELOPER_PORTAL_ORIGINS` | Browser origins allowed to call `/api/v1` and `/platform`, comma separated. `/v1` is never opened to browsers |
+| `DEVELOPER_PORTAL_ENABLED` | Whether the developer portal is on, default `true`. An administrator can override it from the app until they reset it. See [Showing and hiding the portal](#showing-and-hiding-the-portal) |
+| `JWT_SECRET` | The Premisave sign in secret, the same value as the auth and wallet services. Lets an administrator in the Premisave app switch the portal on and off. Empty means nobody can |
+| `PLATFORM_ADMIN_ROLES` | Premisave roles that may switch the portal, comma separated, default `ADMIN` |
 | `DEVELOPER_PORTAL_URL` | Where the portal runs, default `http://localhost:3000/developers`. Emails link to `/verify-email?token=` and `/reset-password?token=` under it, so for the Premisave app use the app address plus `/developers`. A production host must serve `index.html` for those paths |
 | `DEVELOPER_MAIL_FROM` | Sender address on every email |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | The SMTP server. Host defaults to `smtp.gmail.com` and port to `587`. An empty `MAIL_USERNAME` means no email is sent. See [Email Setup](#email-setup) |
