@@ -127,6 +127,247 @@
       "type": "java.lang.String",
       "description": "Comma-separated Premisave roles allowed to switch the developer portal on and off from the app.",
       "defaultValue": "ADMIN"
+    },
+    {
+      "name": "developer.jwt.secret",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.jwt.issuer",
+      "type": "java.lang.String",
+      "description": "See application.yml.",
+      "defaultValue": "premisave-developer"
+    },
+    {
+      "name": "developer.jwt.access-ttl-minutes",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 60
+    },
+    {
+      "name": "developer.keys.pepper",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.keys.max-active-per-app",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 5
+    },
+    {
+      "name": "developer.keys.rotation-grace-hours",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 24
+    },
+    {
+      "name": "developer.wallet.base-url",
+      "type": "java.lang.String",
+      "description": "See application.yml.",
+      "defaultValue": "http://localhost:8084"
+    },
+    {
+      "name": "developer.wallet.api-key",
+      "type": "java.lang.String",
+      "description": "live-url and sandbox-url are only needed if the two environments run as separate wallet deployments"
+    },
+    {
+      "name": "developer.wallet.signing-secret",
+      "type": "java.lang.String",
+      "description": "Set the same value in the wallet service's commercial.signing.secrets when request signing is on there"
+    },
+    {
+      "name": "developer.wallet.timeout-seconds",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 30
+    },
+    {
+      "name": "developer.proxy.rate-limit-per-minute",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 600
+    },
+    {
+      "name": "developer.proxy.max-body-bytes",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 1048576
+    },
+    {
+      "name": "developer.proxy.max-upload-bytes",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 12582912
+    },
+    {
+      "name": "developer.businesses.max-per-developer",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 10
+    },
+    {
+      "name": "developer.apps.max-per-environment",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 10
+    },
+    {
+      "name": "developer.apps.test-merchant-numbers",
+      "type": "java.util.List<java.lang.String>",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.security.max-failed-logins",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 5
+    },
+    {
+      "name": "developer.security.lock-minutes",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 15
+    },
+    {
+      "name": "developer.security.password-min-length",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 10
+    },
+    {
+      "name": "developer.security.pbkdf2-iterations",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 210000
+    },
+    {
+      "name": "developer.security.admin-emails",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Comma separated email addresses. An account with one of these addresses, once its email is confirmed, becomes an ADMIN the next time it signs in. This is how the first administrator is made; after that, administrators can promote others."
+    },
+    {
+      "name": "developer.internal.api-key",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.cors.allowed-origins",
+      "type": "java.util.List<java.lang.String>",
+      "description": "See application.yml.",
+      "defaultValue": "http://localhost:3000"
+    },
+    {
+      "name": "developer.cloudinary.cloud-name",
+      "type": "java.lang.String",
+      "description": "Profile pictures are stored in Cloudinary. Find the three values on the Cloudinary dashboard. With any of them empty, profile pictures are switched off and everything else works. Pictures go under folder/developerId."
+    },
+    {
+      "name": "developer.cloudinary.api-key",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.cloudinary.api-secret",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.cloudinary.folder",
+      "type": "java.lang.String",
+      "description": "See application.yml.",
+      "defaultValue": "premisave/developers"
+    },
+    {
+      "name": "developer.cloudinary.max-bytes",
+      "type": "java.lang.Integer",
+      "description": "Largest picture accepted. 5 MB by default, never more than 10 MB.",
+      "defaultValue": 5242880
+    },
+    {
+      "name": "developer.mail.from",
+      "type": "java.lang.String",
+      "description": "Sender address on verification and reset emails. When empty the mail server decides (usually the login user)."
+    },
+    {
+      "name": "developer.mail.portal-base-url",
+      "type": "java.lang.String",
+      "description": "Where the portal runs. Emails link to {portal-base-url}/verify-email?token=... and /reset-password?token=... The Premisave app serves the portal under /developers, so the default includes that path.",
+      "defaultValue": "http://localhost:3000/developers"
+    },
+    {
+      "name": "developer.mail.verification-ttl-hours",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 24
+    },
+    {
+      "name": "developer.mail.reset-ttl-minutes",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 60
+    },
+    {
+      "name": "developer.mail.resend-cooldown-seconds",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 60
+    },
+    {
+      "name": "developer.mail.max-per-hour",
+      "type": "java.lang.Integer",
+      "description": "See application.yml.",
+      "defaultValue": 5
+    },
+    {
+      "name": "developer.mail.require-verified-for-business",
+      "type": "java.lang.Boolean",
+      "description": "A developer must confirm their email before creating a business",
+      "defaultValue": true
+    },
+    {
+      "name": "developer.mail.log-links",
+      "type": "java.lang.Boolean",
+      "description": "Development only: write the links to the log when no mail server is set. Never enable in production.",
+      "defaultValue": false
+    },
+    {
+      "name": "developer.mail.notify-sign-in",
+      "type": "java.lang.Boolean",
+      "description": "Email the owner on every successful sign in, with the time, device and network address",
+      "defaultValue": true
+    },
+    {
+      "name": "developer.oauth.google.client-id",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.oauth.google.client-secret",
+      "type": "java.lang.String",
+      "description": "Only for the Linux and Windows apps, which send a code instead of a token. The same OAuth client as the id above."
+    },
+    {
+      "name": "developer.oauth.facebook.client-id",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.oauth.facebook.client-secret",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.oauth.github.client-id",
+      "type": "java.lang.String",
+      "description": "See application.yml."
+    },
+    {
+      "name": "developer.oauth.github.client-secret",
+      "type": "java.lang.String",
+      "description": "See application.yml."
     }
   ]
 }
