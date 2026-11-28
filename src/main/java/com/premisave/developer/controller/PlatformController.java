@@ -3,6 +3,7 @@ package com.premisave.developer.controller;
 import com.premisave.developer.dto.ApiResponse;
 import com.premisave.developer.enums.ErrorCode;
 import com.premisave.developer.exception.DeveloperException;
+import com.premisave.developer.portal.PortalSettings;
 import com.premisave.developer.portal.PortalSwitch;
 import com.premisave.developer.security.PlatformTokenVerifier;
 
@@ -29,10 +30,12 @@ import java.util.Map;
 public class PlatformController {
 
     private final PortalSwitch portal;
+    private final PortalSettings settings;
     private final PlatformTokenVerifier tokens;
 
-    PlatformController(PortalSwitch portal, PlatformTokenVerifier tokens) {
+    PlatformController(PortalSwitch portal, PortalSettings settings, PlatformTokenVerifier tokens) {
         this.portal = portal;
+        this.settings = settings;
         this.tokens = tokens;
     }
 
@@ -47,8 +50,8 @@ public class PlatformController {
     public ApiResponse<Map<String, Object>> list(HttpServletRequest request) {
         administrator(request);
         Map<String, Object> data = new LinkedHashMap<>();
-        data.put("service", portal.info());
-        data.put("settings", portal.view());
+        data.put("service", settings.info());
+        data.put("settings", settings.view());
         return ApiResponse.success("Settings retrieved", data);
     }
 
@@ -57,7 +60,7 @@ public class PlatformController {
         String by = administrator(request);
         Object value = body == null ? null : body.get("value");
         try {
-            return ApiResponse.success("Setting saved", portal.update(key, value == null ? null : String.valueOf(value), by));
+            return ApiResponse.success("Setting saved", settings.update(key, value == null ? null : String.valueOf(value), by));
         } catch (IllegalArgumentException e) {
             throw DeveloperException.validation("value", e.getMessage());
         }
@@ -67,7 +70,7 @@ public class PlatformController {
     public ApiResponse<Map<String, Object>> reset(@PathVariable String key, HttpServletRequest request) {
         String by = administrator(request);
         try {
-            return ApiResponse.success("Setting reset to the .env value", portal.reset(key, by));
+            return ApiResponse.success("Setting reset to the .env value", settings.reset(key, by));
         } catch (IllegalArgumentException e) {
             throw DeveloperException.validation("key", e.getMessage());
         }
