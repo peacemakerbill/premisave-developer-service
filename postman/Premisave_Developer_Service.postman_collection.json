@@ -4684,6 +4684,1201 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Delete app",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}"
+              ]
+            },
+            "description": "`DELETE /api/v1/admin/apps/{appId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Get app",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}"
+              ]
+            },
+            "description": "`GET /api/v1/admin/apps/{appId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Update app",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example name\",\n  \"description\": \"Example text\",\n  \"enabledMethods\": [\n    \"MOBILE_MONEY\"\n  ],\n  \"limits\": {\n    \"singleTransactionUsd\": 1.0,\n    \"dailyVolumeUsd\": 1.0,\n    \"monthlyVolumeUsd\": 1.0,\n    \"dailyPayoutCount\": 1\n  },\n  \"callbackUrl\": \"https://example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`PUT /api/v1/admin/apps/{appId}`\n\nBody: `name`, `description`, `enabledMethods`, `limits`, `callbackUrl`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete keys of app",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "keys"
+              ]
+            },
+            "description": "`DELETE /api/v1/admin/apps/{appId}/keys`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "List keys of app",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "keys"
+              ]
+            },
+            "description": "`GET /api/v1/admin/apps/{appId}/keys`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Add key to app",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "keys"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`POST /api/v1/admin/apps/{appId}/keys`\n\nBody: `label`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete key",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys/{{key_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "keys",
+                "{{key_id}}"
+              ]
+            },
+            "description": "`DELETE /api/v1/admin/apps/{appId}/keys/{key}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Rotate key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys/{{key_id}}/rotate",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "keys",
+                "{{key_id}}",
+                "rotate"
+              ]
+            },
+            "description": "`POST /api/v1/admin/apps/{appId}/keys/{key}/rotate`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Update owner of app",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/owner",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "owner"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"developerId\": \"{{developer_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`PUT /api/v1/admin/apps/{appId}/owner`\n\nBody: `developerId` (required).\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Update status of app",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/status",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "apps",
+                "{{app_id}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"example\",\n  \"reason\": \"Example text\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`PUT /api/v1/admin/apps/{appId}/status`\n\nBody: `status` (required), `reason`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Create developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"firstName\": \"Jane\",\n  \"middleName\": \"Example name\",\n  \"lastName\": \"Doe\",\n  \"country\": \"Kenya\",\n  \"phoneNumber\": \"254712345678\",\n  \"companyName\": \"Example name\",\n  \"role\": \"example\",\n  \"sendInvite\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`POST /api/v1/admin/developers`\n\nBody: `email` (required), `firstName` (required), `middleName`, `lastName` (required), `country`, `phoneNumber`, `companyName`, `role`, `sendInvite`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete developer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}"
+              ]
+            },
+            "description": "`DELETE /api/v1/admin/developers/{developerId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Get developer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}"
+              ]
+            },
+            "description": "`GET /api/v1/admin/developers/{developerId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Update developer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jane\",\n  \"middleName\": \"Example name\",\n  \"lastName\": \"Doe\",\n  \"username\": \"Example name\",\n  \"country\": \"Kenya\",\n  \"phoneNumber\": \"254712345678\",\n  \"companyName\": \"Example name\",\n  \"addressLine1\": \"Argwings Kodhek Road\",\n  \"addressLine2\": \"Argwings Kodhek Road\",\n  \"city\": \"Nairobi\",\n  \"stateOrRegion\": \"example\",\n  \"postalCode\": \"example\",\n  \"timezone\": \"example\",\n  \"marketingOptIn\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`PUT /api/v1/admin/developers/{developerId}`\n\nBody: `firstName`, `middleName`, `lastName`, `username`, `country`, `phoneNumber`, `companyName`, `addressLine1`, `addressLine2`, `city`, `stateOrRegion`, `postalCode`, `timezone`, `marketingOptIn`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "List apps of developer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/apps",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "apps"
+              ],
+              "query": [
+                {
+                  "key": "environment",
+                  "value": "example",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "`GET /api/v1/admin/developers/{developerId}/apps`\n\nQuery: `environment` (optional), `page` (optional), `size` (optional).\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "List businesses of developer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/businesses",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "businesses"
+              ]
+            },
+            "description": "`GET /api/v1/admin/developers/{developerId}/businesses`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete business",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/businesses/{{business_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "businesses",
+                "{{business_id}}"
+              ]
+            },
+            "description": "`DELETE /api/v1/admin/developers/{developerId}/businesses/{businessId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Create business",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/businesses/{{business_id}}",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "businesses",
+                "{{business_id}}"
+              ]
+            },
+            "description": "`POST /api/v1/admin/developers/{developerId}/businesses/{businessId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Update email of developer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/email",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "email"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"verified\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`PUT /api/v1/admin/developers/{developerId}/email`\n\nBody: `email` (required), `verified`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Password reset developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/password-reset",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "password-reset"
+              ]
+            },
+            "description": "`POST /api/v1/admin/developers/{developerId}/password-reset`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Sign out developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/sign-out",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "sign-out"
+              ]
+            },
+            "description": "`POST /api/v1/admin/developers/{developerId}/sign-out`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Update status of developer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/status",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"example\",\n  \"reason\": \"Example text\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`PUT /api/v1/admin/developers/{developerId}/status`\n\nBody: `status` (required), `reason`.\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Unlock developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/unlock",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "unlock"
+              ]
+            },
+            "description": "`POST /api/v1/admin/developers/{developerId}/unlock`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify email developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/verify-email",
+              "host": [
+                "{{base_url_dev}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "developers",
+                "{{developer_id}}",
+                "verify-email"
+              ]
+            },
+            "description": "`POST /api/v1/admin/developers/{developerId}/verify-email`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "More endpoints",
+      "item": [
+        {
+          "name": "Admin transfer",
+          "item": [
+            {
+              "name": "List transfers",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{admin_api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/api/v1/admin/transfers",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "transfers"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "example",
+                      "disabled": true
+                    },
+                    {
+                      "key": "type",
+                      "value": "example",
+                      "disabled": true
+                    },
+                    {
+                      "key": "developerId",
+                      "value": "{{developer_id}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "`GET /api/v1/admin/transfers`\n\nQuery: `status` (optional), `type` (optional), `developerId` (optional), `page` (optional), `size` (optional).\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete transfer",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{admin_api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/api/v1/admin/transfers/{{transfer_id}}",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "transfers",
+                    "{{transfer_id}}"
+                  ]
+                },
+                "description": "`DELETE /api/v1/admin/transfers/{transferId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            },
+            {
+              "name": "Get transfer",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{admin_api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/api/v1/admin/transfers/{{transfer_id}}",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "transfers",
+                    "{{transfer_id}}"
+                  ]
+                },
+                "description": "`GET /api/v1/admin/transfers/{transferId}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Platform",
+          "item": [
+            {
+              "name": "Get platform developer portal",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{access_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/platform/v1/developer-portal",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "platform",
+                    "v1",
+                    "developer-portal"
+                  ]
+                },
+                "description": "`GET /platform/v1/developer-portal`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            },
+            {
+              "name": "List settings",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{access_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/platform/v1/settings",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "platform",
+                    "v1",
+                    "settings"
+                  ]
+                },
+                "description": "`GET /platform/v1/settings`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete platform setting",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{access_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/platform/v1/settings/{{setting_key}}",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "platform",
+                    "v1",
+                    "settings",
+                    "{{setting_key}}"
+                  ]
+                },
+                "description": "`DELETE /platform/v1/settings/{key}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            },
+            {
+              "name": "Update platform setting",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{access_token}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_dev}}/platform/v1/settings/{{setting_key}}",
+                  "host": [
+                    "{{base_url_dev}}"
+                  ],
+                  "path": [
+                    "platform",
+                    "v1",
+                    "settings",
+                    "{{setting_key}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "`PUT /platform/v1/settings/{key}`\n\nAdded by `tool/postman_sync.py` from the controller. Edit it freely: it is not changed again."
+              },
+              "response": []
+            }
+          ]
         }
       ]
     }
@@ -4834,6 +6029,16 @@
     },
     {
       "key": "admin_key_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "key_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "setting_key",
       "value": "",
       "type": "string"
     }
