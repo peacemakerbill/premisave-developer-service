@@ -1,0 +1,17 @@
+{
+  ".dockerignore": "efa449172835f081def96872f8439a2a9b9cf67b25838df1554181e9e79ea7f4",
+  ".github/workflows/docker-image.yml": "4efd4836dd0361ee58de947363186ce2fa421252076d4f30636aa1e08d71fdfa",
+  "Dockerfile": "302fc9079cddce364c76bc53b3d6105eaebd44bcad839c56d19693f12c4708d5",
+  "app.json": "933e2f2ea2ec6ac39cb17ac5464e033a4f660172b3eab265dde97855e44f4fb9",
+  "deploy/README.md": "1bf8bd9eb23c027802d87ee75b236704cf7a8eb2fb7cb03a396f771c81d102ff",
+  "deploy/docker-compose.coolify.yml": "ecd608daad7606506af1d4961a5770d07b9f813afef34d27a920a7916bc76ab5",
+  "deploy/env/production.env.example": "5616a81cfcaf5fc967dbdf3feab24448fc703cf29de807f3ba61a89c7c8296b1",
+  "deploy/fly.toml": "b9f56296fe3e9459d897ff244c165737f936e44d7f4e7eca28d3a401407a69c5",
+  "deploy/railway.json": "fe9a0a46a3b9b53682787f3240f8ddd7aeb1bcfe5622c4ce5c7aecb8b88c8643",
+  "deploy/render.yaml": "0f26e499aa3caaa709810f56a950af00feaee9a588c0a1cc3e31d0253f1c5361",
+  "docker-compose.yml": "c3f47d1de4408c67dd4db2344e9cc3978ac86cae9650964573148d3ee2439a77",
+  "docker/defaults.env": "27d05f25a7b8611125a0e9e20b5d57374e0a62cda9cc3fdd82b8f3882cec07e4",
+  "docker/entrypoint.sh": "25adc3e578902250126e2a28f34923691910b4964528c10ae07f56ede6857ebf",
+  "docker/healthcheck.sh": "48d81d638a6caea62c41e12b615453069e4ef79646382f08ca657bda37f4c05f",
+  "heroku.yml": "7bb8420e768fae067787f178d402dc5d29d189d3a12cb34ae19410604c9a75aa"
+}

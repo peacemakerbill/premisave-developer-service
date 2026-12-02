@@ -1125,6 +1125,16 @@ The complete list, with reasons, is in [DEVELOPER_SERVICE_SPLIT.md](DEVELOPER_SE
 
 <br/>
 
+<!-- deploy-kit:begin -->
+## Deploy
+
+Runs the same way on Coolify (self hosted), Docker Compose, Render, Heroku, Fly.io and Railway. The step by step guide is [deploy/README.md](deploy/README.md); every setting is in [deploy/env/production.env.example](deploy/env/production.env.example). To run all Premisave services together on Coolify, use `deploy/platform` in the [premisave-ai-service](https://github.com/peacemakerbill/premisave-ai-service) repository.
+
+```bash
+docker compose up --build        # local
+```
+<!-- deploy-kit:end -->
+
 ## Contributing
 
 Contributions are welcome.

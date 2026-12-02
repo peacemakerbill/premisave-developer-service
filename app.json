@@ -1,0 +1,40 @@
+{
+  "name": "premisave-developer-service",
+  "description": "Developer accounts, apps and API keys for the Premisave commercial payments API.",
+  "repository": "https://github.com/peacemakerbill/premisave-developer-service",
+  "stack": "container",
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "env": {
+    "MONGODB_URI": {
+      "description": "MongoDB connection string, for example from MongoDB Atlas. Use a database of its own."
+    },
+    "JWT_SECRET": {
+      "description": "The same value as the auth service, or its tokens are refused. openssl rand -base64 32"
+    },
+    "DEVELOPER_JWT_SECRET": {
+      "description": "Signs developer portal tokens, at least 32 characters. openssl rand -base64 32",
+      "generator": "secret"
+    },
+    "API_KEY_PEPPER": {
+      "description": "Keys the hash of every API secret, at least 16 characters. Changing it invalidates every API key.",
+      "generator": "secret"
+    },
+    "WALLET_SERVICE_URL": {
+      "description": "Address of the wallet service."
+    },
+    "INTERNAL_API_KEY": {
+      "description": "The shared key for calls between services: the same value in every service that uses it."
+    },
+    "DEVELOPER_PORTAL_ORIGINS": {
+      "description": "Browser origins allowed to call /api/v1, comma separated."
+    },
+    "DEVELOPER_PORTAL_URL": {
+      "description": "Where the developer portal runs. Links in emails point here."
+    }
+  }
+}
