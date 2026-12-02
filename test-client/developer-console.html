@@ -581,6 +581,492 @@ input[type=file].inp { padding: 5px 8px; height: auto; }
 <body>
 <div id="app"></div>
 <noscript>This test console needs JavaScript.</noscript>
+<!-- premisave-kit:begin -->
+<script id="pk-catalog" type="application/json">{"catalog":[{"f":"00 Account","n":"Sign up","m":"POST","u":"{{base_url_dev}}/api/v1/auth/signup","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"{{developer_email}}\",\n  \"firstName\": \"Wanjiku\",\n  \"middleName\": \"Grace\",\n  \"lastName\": \"Kamau\",\n  \"password\": \"{{developer_password}}\",\n  \"country\": \"KE\",\n  \"phoneNumber\": \"+254 700 123 456\",\n  \"companyName\": \"Kamau Ventures Ltd\",\n  \"acceptTerms\": true,\n  \"marketingOptIn\": false\n}"},"a":""},{"f":"00 Account","n":"Sign in","m":"POST","u":"{{base_url_dev}}/api/v1/auth/login","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"{{developer_email}}\",\n  \"password\": \"{{developer_password}}\"\n}"},"a":""},{"f":"00 Account","n":"Me","m":"GET","u":"{{base_url_dev}}/api/v1/me","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"Update profile","m":"PUT","u":"{{base_url_dev}}/api/v1/me","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"firstName\": \"Wanjiku\",\n  \"middleName\": \"Grace\",\n  \"lastName\": \"Kamau\",\n  \"country\": \"KE\",\n  \"phoneNumber\": \"+254700123456\",\n  \"companyName\": \"Kamau Ventures Ltd\",\n  \"addressLine1\": \"12 Riverside Drive\",\n  \"addressLine2\": \"Apt 4B\",\n  \"city\": \"Nairobi\",\n  \"stateOrRegion\": \"Nairobi County\",\n  \"postalCode\": \"00100\",\n  \"timezone\": \"Africa/Nairobi\",\n  \"marketingOptIn\": true\n}"},"a":""},{"f":"00 Account","n":"Upload profile picture","m":"PUT","u":"{{base_url_dev}}/api/v1/me/profile-picture","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","image/jpeg"]],"b":null,"a":""},{"f":"00 Account","n":"Remove profile picture","m":"DELETE","u":"{{base_url_dev}}/api/v1/me/profile-picture","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"Change username","m":"PUT","u":"{{base_url_dev}}/api/v1/me","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"username\": \"wanjiku.kamau\"\n}"},"a":""},{"f":"00 Account","n":"Check username","m":"GET","u":"{{base_url_dev}}/api/v1/me/username-available?username=wanjiku.kamau","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"Change password","m":"PUT","u":"{{base_url_dev}}/api/v1/me/password","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"currentPassword\": \"{{developer_password}}\",\n  \"newPassword\": \"{{developer_new_password}}\"\n}"},"a":""},{"f":"00 Account","n":"List connected providers","m":"GET","u":"{{base_url_dev}}/api/v1/me/connections","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"Connect a provider","m":"POST","u":"{{base_url_dev}}/api/v1/me/connections/facebook","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{facebook_access_token}}\"\n}"},"a":""},{"f":"00 Account","n":"Disconnect a provider","m":"DELETE","u":"{{base_url_dev}}/api/v1/me/connections/facebook","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"Sign out","m":"POST","u":"{{base_url_dev}}/api/v1/me/logout","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"Sign out everywhere","m":"POST","u":"{{base_url_dev}}/api/v1/me/logout-all","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Account","n":"List test merchant numbers","m":"GET","u":"{{base_url_dev}}/api/v1/meta/test-merchant-numbers","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Email and password","n":"Confirm email address","m":"POST","u":"{{base_url_dev}}/api/v1/auth/verify-email","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{email_token}}\"\n}"},"a":""},{"f":"00 Email and password","n":"Resend confirmation (signed in)","m":"POST","u":"{{base_url_dev}}/api/v1/me/resend-verification","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"00 Email and password","n":"Resend confirmation (by email)","m":"POST","u":"{{base_url_dev}}/api/v1/auth/resend-verification","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"{{developer_email}}\"\n}"},"a":""},{"f":"00 Email and password","n":"Forgot password","m":"POST","u":"{{base_url_dev}}/api/v1/auth/forgot-password","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"{{developer_email}}\"\n}"},"a":""},{"f":"00 Email and password","n":"Reset password","m":"POST","u":"{{base_url_dev}}/api/v1/auth/reset-password","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{email_token}}\",\n  \"newPassword\": \"{{developer_new_password}}\"\n}"},"a":""},{"f":"00 Social sign in","n":"List providers","m":"GET","u":"{{base_url_dev}}/api/v1/auth/social/providers","h":[["Accept","application/json"]],"b":null,"a":""},{"f":"00 Social sign in","n":"Google (sign up or sign in)","m":"POST","u":"{{base_url_dev}}/api/v1/auth/social/google","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{google_id_token}}\"\n}"},"a":""},{"f":"00 Social sign in","n":"Facebook (sign up or sign in)","m":"POST","u":"{{base_url_dev}}/api/v1/auth/social/facebook","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{facebook_access_token}}\"\n}"},"a":""},{"f":"00 Social sign in","n":"GitHub (sign up or sign in)","m":"POST","u":"{{base_url_dev}}/api/v1/auth/social/github","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{github_code}}\"\n}"},"a":""},{"f":"00 Social sign in","n":"Confirm a provider link (from the email)","m":"POST","u":"{{base_url_dev}}/api/v1/auth/social/link/confirm","h":[["Accept","application/json"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"token\": \"{{link_token}}\"\n}"},"a":""},{"f":"01 Businesses and onboarding","n":"Apply for a business","m":"POST","u":"{{base_url_dev}}/api/v1/businesses","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"name\": \"Acme Limited\",\n  \"tradingName\": \"Acme\",\n  \"country\": \"KE\",\n  \"currency\": \"KES\",\n  \"paymentMethods\": [\n    \"MOBILE_MONEY\",\n    \"CARD\"\n  ],\n  \"contactEmail\": \"finance@acme.example.com\",\n  \"contactPhone\": \"254712345678\"\n}"},"a":""},{"f":"01 Businesses and onboarding","n":"Apply for another business","m":"POST","u":"{{base_url_dev}}/api/v1/businesses","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"name\": \"Beta Traders\",\n  \"country\": \"UG\",\n  \"currency\": \"UGX\",\n  \"paymentMethods\": [\n    \"MOBILE_MONEY\"\n  ]\n}"},"a":""},{"f":"01 Businesses and onboarding","n":"List businesses","m":"GET","u":"{{base_url_dev}}/api/v1/businesses","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"01 Businesses and onboarding","n":"Get business","m":"GET","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"01 Businesses and onboarding","n":"Get application","m":"GET","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"01 Businesses and onboarding","n":"Save application form","m":"PUT","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"businessType\": \"LIMITED_COMPANY\",\n  \"registeredName\": \"Acme Traders Ltd\",\n  \"tradingName\": \"Acme\",\n  \"registrationNumber\": \"CPR/2020/1234\",\n  \"taxPin\": \"P051234567Z\",\n  \"country\": \"KE\",\n  \"city\": \"Nairobi\",\n  \"physicalAddress\": \"Moi Avenue 12\",\n  \"website\": \"https://acme.example.com\",\n  \"industry\": \"Retail\",\n  \"businessDescription\": \"Sells household goods online\",\n  \"expectedMonthlyVolumeUsd\": 25000,\n  \"contactName\": \"Jane Doe\",\n  \"contactEmail\": \"finance@acme.example.com\",\n  \"contactPhone\": \"254712345678\",\n  \"walletAccountNumber\": \"{{wallet_account}}\",\n  \"onBehalf\": false,\n  \"directors\": [\n    {\n      \"fullName\": \"Jane Doe\",\n      \"idNumber\": \"12345678\",\n      \"role\": \"Director\",\n      \"ownershipPercent\": 100\n    }\n  ]\n}"},"a":""},{"f":"01 Businesses and onboarding","n":"Upload document (business registration)","m":"POST","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/documents","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":{"m":"form","f":[{"k":"type","t":"text","v":"business registration"},{"k":"file","t":"file","v":""}]},"a":""},{"f":"01 Businesses and onboarding","n":"Upload document (tax compliance)","m":"POST","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/documents","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":{"m":"form","f":[{"k":"type","t":"text","v":"tax compliance"},{"k":"file","t":"file","v":""}]},"a":""},{"f":"01 Businesses and onboarding","n":"Upload document (director ID)","m":"POST","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/documents","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":{"m":"form","f":[{"k":"type","t":"text","v":"director id"},{"k":"file","t":"file","v":""}]},"a":""},{"f":"01 Businesses and onboarding","n":"Upload document (authorisation letter)","m":"POST","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/documents","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":{"m":"form","f":[{"k":"type","t":"text","v":"authorisation letter"},{"k":"file","t":"file","v":""}]},"a":""},{"f":"01 Businesses and onboarding","n":"Download document","m":"GET","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/documents/{{document_id}}/content","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"01 Businesses and onboarding","n":"Remove document","m":"DELETE","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/documents/{{document_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"01 Businesses and onboarding","n":"Submit application","m":"POST","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/submit","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"01 Businesses and onboarding","n":"Application timeline","m":"GET","u":"{{base_url_dev}}/api/v1/businesses/{{business_id}}/application/timeline","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"02 Apps","n":"Create app (sandbox)","m":"POST","u":"{{base_url_dev}}/api/v1/apps","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"businessId\": \"{{business_id}}\",\n  \"name\": \"Checkout backend\",\n  \"description\": \"Test checkout\",\n  \"environment\": \"sandbox\",\n  \"merchantNumber\": \"{{test_merchant_number}}\",\n  \"enabledMethods\": [\n    \"MOBILE_MONEY\",\n    \"CARD\"\n  ],\n  \"limits\": {\n    \"singleTransactionUsd\": \"1000.00\",\n    \"dailyVolumeUsd\": \"20000.00\"\n  },\n  \"callbackUrl\": \"https://merchant.example.com/hooks/premisave\"\n}"},"a":""},{"f":"02 Apps","n":"Create app (production, go live)","m":"POST","u":"{{base_url_dev}}/api/v1/apps","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"businessId\": \"{{business_id}}\",\n  \"name\": \"Checkout backend\",\n  \"environment\": \"production\",\n  \"premisaveWalletAccount\": \"{{wallet_account}}\",\n  \"enabledMethods\": [\n    \"MOBILE_MONEY\"\n  ]\n}"},"a":""},{"f":"02 Apps","n":"List apps","m":"GET","u":"{{base_url_dev}}/api/v1/apps","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"02 Apps","n":"Get app","m":"GET","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"02 Apps","n":"Update app","m":"PUT","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"name\": \"Checkout backend v2\",\n  \"enabledMethods\": [\n    \"MOBILE_MONEY\",\n    \"CARD\"\n  ],\n  \"limits\": {\n    \"singleTransactionUsd\": \"500.00\"\n  }\n}"},"a":""},{"f":"02 Apps","n":"Suspend app","m":"POST","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/suspend","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"reason\": \"Rotating integration\"\n}"},"a":""},{"f":"02 Apps","n":"Reactivate app","m":"POST","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/reactivate","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"02 Apps","n":"Delete app","m":"DELETE","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"03 Transfers and sharing","n":"Transfer a production app","m":"POST","u":"{{base_url_dev}}/api/v1/apps/{{live_app_id}}/transfer","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"toEmail\": \"{{to_email}}\"\n}"},"a":""},{"f":"03 Transfers and sharing","n":"Confirm transfer","m":"POST","u":"{{base_url_dev}}/api/v1/transfers/{{transfer_id}}/confirm","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"otp\": \"{{otp}}\"\n}"},"a":""},{"f":"03 Transfers and sharing","n":"Send a new code","m":"POST","u":"{{base_url_dev}}/api/v1/transfers/{{transfer_id}}/resend","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"03 Transfers and sharing","n":"Cancel transfer","m":"DELETE","u":"{{base_url_dev}}/api/v1/transfers/{{transfer_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"03 Transfers and sharing","n":"List transfers","m":"GET","u":"{{base_url_dev}}/api/v1/transfers","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"03 Transfers and sharing","n":"Get transfer","m":"GET","u":"{{base_url_dev}}/api/v1/transfers/{{transfer_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"03 Transfers and sharing","n":"Claim a business by merchant number","m":"POST","u":"{{base_url_dev}}/api/v1/transfers/claim","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"merchantNumber\": \"{{merchant_number}}\"\n}"},"a":""},{"f":"04 API keys","n":"List keys","m":"GET","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/keys","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"04 API keys","n":"Get key","m":"GET","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/keys/{{api_key}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"04 API keys","n":"Create key","m":"POST","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/keys","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"label\": \"Second server\"\n}"},"a":""},{"f":"04 API keys","n":"Rotate key","m":"POST","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/keys/{{api_key}}/rotate","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"04 API keys","n":"Revoke key","m":"DELETE","u":"{{base_url_dev}}/api/v1/apps/{{app_id}}/keys/{{api_key}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"05 Public API (key and secret)","n":"Payment methods (sandbox, Basic auth)","m":"GET","u":"{{base_url_dev}}/v1/sandbox/payment-methods","h":[["Accept","application/json"]],"b":null,"a":""},{"f":"05 Public API (key and secret)","n":"Payment methods (sandbox, header auth)","m":"GET","u":"{{base_url_dev}}/v1/sandbox/payment-methods","h":[["Accept","application/json"],["X-Client-Key","{{api_key}}"],["X-Client-Secret","{{api_secret}}"]],"b":null,"a":""},{"f":"05 Public API (key and secret)","n":"Create payment (sandbox)","m":"POST","u":"{{base_url_dev}}/v1/sandbox/payments","h":[["Accept","application/json"],["Idempotency-Key","{{$guid}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"amount\": \"25.00\",\n  \"currency\": \"USD\",\n  \"merchantReference\": \"ORDER-1042\",\n  \"description\": \"Order 1042\",\n  \"customer\": {\n    \"name\": \"Jane Doe\",\n    \"email\": \"jane@example.com\",\n    \"phone\": \"254712345678\"\n  },\n  \"method\": {\n    \"type\": \"MOBILE_MONEY\",\n    \"provider\": \"AUTO\"\n  },\n  \"callbackUrl\": \"https://merchant.example.com/hooks/premisave\"\n}"},"a":""},{"f":"05 Public API (key and secret)","n":"Get payment (sandbox)","m":"GET","u":"{{base_url_dev}}/v1/sandbox/payments/{{payment_id}}","h":[["Accept","application/json"]],"b":null,"a":""},{"f":"05 Public API (key and secret)","n":"Balance (sandbox)","m":"GET","u":"{{base_url_dev}}/v1/sandbox/balance","h":[["Accept","application/json"]],"b":null,"a":""},{"f":"05 Public API (key and secret)","n":"Payment methods (live)","m":"GET","u":"{{base_url_dev}}/v1/live/payment-methods","h":[["Accept","application/json"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Overview and audit","n":"Platform statistics","m":"GET","u":"{{base_url_dev}}/internal/admin/stats","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Overview and audit","n":"Audit trail","m":"GET","u":"{{base_url_dev}}/internal/admin/audit","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Search developers","m":"GET","u":"{{base_url_dev}}/internal/admin/developers?q=jane@","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"List administrators","m":"GET","u":"{{base_url_dev}}/internal/admin/administrators","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Create developer","m":"POST","u":"{{base_url_dev}}/internal/admin/developers","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"amina.otieno@example.com\",\n  \"firstName\": \"Amina\",\n  \"middleName\": \"\",\n  \"lastName\": \"Otieno\",\n  \"country\": \"KE\",\n  \"phoneNumber\": \"+254 700 555 010\",\n  \"companyName\": \"Otieno Digital\",\n  \"role\": \"DEVELOPER\",\n  \"sendInvite\": true\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Get developer","m":"GET","u":"{{base_url_dev}}/internal/admin/developers/{{developer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Update developer profile","m":"PUT","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"firstName\": \"Amina\",\n  \"lastName\": \"Otieno\",\n  \"companyName\": \"Otieno Digital Ltd\"\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Disable developer","m":"PUT","u":"{{base_url_dev}}/internal/admin/developers/{{developer_id}}/status","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"status\": \"DISABLED\"\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Enable developer","m":"PUT","u":"{{base_url_dev}}/internal/admin/developers/{{developer_id}}/status","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"status\": \"ACTIVE\"\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Make administrator","m":"PUT","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/role","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"role\": \"ADMIN\"\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Remove administrator role","m":"PUT","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/role","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"role\": \"DEVELOPER\"\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Change email","m":"PUT","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/email","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"amina.new@example.com\",\n  \"verified\": true\n}"},"a":""},{"f":"06 Admin (internal key) / Developers","n":"Count email as confirmed","m":"POST","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/verify-email","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Unlock account","m":"POST","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/unlock","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Sign out everywhere","m":"POST","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/sign-out","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Send password reset","m":"POST","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/password-reset","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Developer apps","m":"GET","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/apps","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Developer businesses","m":"GET","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/businesses","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Search businesses (to share)","m":"GET","u":"{{base_url_dev}}/internal/admin/businesses?q=acme","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Share business with developer","m":"POST","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/businesses/{{business_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Take shared business back","m":"DELETE","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}/businesses/{{business_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Developers","n":"Delete developer","m":"DELETE","u":"{{base_url_dev}}/internal/admin/developers/{{target_developer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Search apps","m":"GET","u":"{{base_url_dev}}/internal/admin/apps","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Get app","m":"GET","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Update app","m":"PUT","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"name\": \"Renamed by staff\",\n  \"description\": \"Updated from the admin API\",\n  \"callbackUrl\": \"http://localhost:3000/hooks\"\n}"},"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Suspend app","m":"PUT","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/status","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"status\": \"SUSPENDED\",\n  \"reason\": \"Chargeback review CMP-1182\"\n}"},"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Reactivate app","m":"PUT","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/status","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"status\": \"ACTIVE\"\n}"},"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Change app owner","m":"PUT","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/owner","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"developerId\": \"{{target_developer_id}}\"\n}"},"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"List app keys","m":"GET","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/keys","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Issue app key","m":"POST","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/keys","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"label\": \"Staff test\"\n}"},"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Rotate app key","m":"POST","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/keys/{{admin_key_id}}/rotate","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Revoke app key","m":"DELETE","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/keys/{{admin_key_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Revoke all app keys","m":"DELETE","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}/keys","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Apps and keys","n":"Delete app","m":"DELETE","u":"{{base_url_dev}}/internal/admin/apps/{{app_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Transfers","n":"Search transfers","m":"GET","u":"{{base_url_dev}}/internal/admin/transfers","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Transfers","n":"Get transfer","m":"GET","u":"{{base_url_dev}}/internal/admin/transfers/{{transfer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"06 Admin (internal key) / Transfers","n":"Cancel transfer","m":"DELETE","u":"{{base_url_dev}}/internal/admin/transfers/{{transfer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Statistics","m":"GET","u":"{{base_url_dev}}/api/v1/admin/stats","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Search developers","m":"GET","u":"{{base_url_dev}}/api/v1/admin/developers?q=amina","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"List administrators","m":"GET","u":"{{base_url_dev}}/api/v1/admin/administrators","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Make administrator","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/developers/{{target_developer_id}}/role","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"role\": \"ADMIN\"\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Search apps","m":"GET","u":"{{base_url_dev}}/api/v1/admin/apps","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Search businesses","m":"GET","u":"{{base_url_dev}}/api/v1/admin/businesses?q=acme","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Audit trail","m":"GET","u":"{{base_url_dev}}/api/v1/admin/audit?action=DEVELOPER_","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Delete app","m":"DELETE","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Get app","m":"GET","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Update app","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"name\": \"Example name\",\n  \"description\": \"Example text\",\n  \"enabledMethods\": [\n    \"MOBILE_MONEY\"\n  ],\n  \"limits\": {\n    \"singleTransactionUsd\": 1.0,\n    \"dailyVolumeUsd\": 1.0,\n    \"monthlyVolumeUsd\": 1.0,\n    \"dailyPayoutCount\": 1\n  },\n  \"callbackUrl\": \"https://example.com\"\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Delete keys of app","m":"DELETE","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"List keys of app","m":"GET","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Add key to app","m":"POST","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"label\": \"example\"\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Delete key","m":"DELETE","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys/{{key_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Rotate key","m":"POST","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/keys/{{key_id}}/rotate","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Update owner of app","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/owner","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"developerId\": \"{{developer_id}}\"\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Update status of app","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/apps/{{app_id}}/status","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"status\": \"example\",\n  \"reason\": \"Example text\"\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Create developer","m":"POST","u":"{{base_url_dev}}/api/v1/admin/developers","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"user@example.com\",\n  \"firstName\": \"Jane\",\n  \"middleName\": \"Example name\",\n  \"lastName\": \"Doe\",\n  \"country\": \"Kenya\",\n  \"phoneNumber\": \"254712345678\",\n  \"companyName\": \"Example name\",\n  \"role\": \"example\",\n  \"sendInvite\": false\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Delete developer","m":"DELETE","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Get developer","m":"GET","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Update developer","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"firstName\": \"Jane\",\n  \"middleName\": \"Example name\",\n  \"lastName\": \"Doe\",\n  \"username\": \"Example name\",\n  \"country\": \"Kenya\",\n  \"phoneNumber\": \"254712345678\",\n  \"companyName\": \"Example name\",\n  \"addressLine1\": \"Argwings Kodhek Road\",\n  \"addressLine2\": \"Argwings Kodhek Road\",\n  \"city\": \"Nairobi\",\n  \"stateOrRegion\": \"example\",\n  \"postalCode\": \"example\",\n  \"timezone\": \"example\",\n  \"marketingOptIn\": false\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"List apps of developer","m":"GET","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/apps","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"List businesses of developer","m":"GET","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/businesses","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Delete business","m":"DELETE","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/businesses/{{business_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Create business","m":"POST","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/businesses/{{business_id}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Update email of developer","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/email","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"email\": \"user@example.com\",\n  \"verified\": false\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Password reset developer","m":"POST","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/password-reset","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Sign out developer","m":"POST","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/sign-out","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Update status of developer","m":"PUT","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/status","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{\n  \"status\": \"example\",\n  \"reason\": \"Example text\"\n}"},"a":""},{"f":"07 Admin (administrator sign in)","n":"Unlock developer","m":"POST","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/unlock","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"07 Admin (administrator sign in)","n":"Verify email developer","m":"POST","u":"{{base_url_dev}}/api/v1/admin/developers/{{developer_id}}/verify-email","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"More endpoints / Admin transfer","n":"List transfers","m":"GET","u":"{{base_url_dev}}/api/v1/admin/transfers","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"More endpoints / Admin transfer","n":"Delete transfer","m":"DELETE","u":"{{base_url_dev}}/api/v1/admin/transfers/{{transfer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"More endpoints / Admin transfer","n":"Get transfer","m":"GET","u":"{{base_url_dev}}/api/v1/admin/transfers/{{transfer_id}}","h":[["Accept","application/json"],["X-API-Key","{{admin_api_key}}"]],"b":null,"a":""},{"f":"More endpoints / Platform","n":"Get platform developer portal","m":"GET","u":"{{base_url_dev}}/platform/v1/developer-portal","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"More endpoints / Platform","n":"List settings","m":"GET","u":"{{base_url_dev}}/platform/v1/settings","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"More endpoints / Platform","n":"Delete platform setting","m":"DELETE","u":"{{base_url_dev}}/platform/v1/settings/{{setting_key}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"]],"b":null,"a":""},{"f":"More endpoints / Platform","n":"Update platform setting","m":"PUT","u":"{{base_url_dev}}/platform/v1/settings/{{setting_key}}","h":[["Accept","application/json"],["Authorization","Bearer {{access_token}}"],["Content-Type","application/json"]],"b":{"m":"raw","r":"{}"},"a":""}],"defaults":{"base_url_dev":"http://localhost:8091","developer_email":"dev@example.com","test_merchant_number":"PRM-TEST-0001","wallet_account":"owner@example.com","to_email":"colleague@example.com"}}</script>
+<script>
+/* Premisave console kit. Two pages that every Premisave test console shares:
+ *
+ *   PremisaveKit.settings(root, cfg)   Admin settings: every setting of a service, its value, where it comes from, and the
+ *                                      calls to save it or put it back to the .env value.
+ *   PremisaveKit.explorer(root, cfg)   Every request: the requests of the service's Postman collection, listed, editable
+ *                                      and sendable with the console's own sign in.
+ *
+ * Each console passes what only it knows (its addresses, its variables, its signed in accounts). Nothing here depends on the
+ * console's own helpers, and the colours come from the console's theme variables, so the pages follow the chosen theme.
+ *
+ * This file is kept in tool/console-kit/ of the AI service repository and copied into every console by tool/console_sync.py.
+ * Do not edit the copy inside a console: change the original and run the tool again.
+ */
+(function () {
+  'use strict';
+  if (window.PremisaveKit) return;
+  const K = window.PremisaveKit = { version: 1 };
+
+  const CSS = `
+.pk{container-type:inline-size;--pk-line:var(--line,#d6d7cd);--pk-panel:var(--panel,#fff);--pk-panel2:var(--panel-2,#f4f4f0);--pk-field:var(--field,#fff);--pk-ink:var(--ink,#1c211e);--pk-ink2:var(--ink-2,#4b564f);--pk-ink3:var(--ink-3,#69736c);--pk-accent:var(--accent,#0b7a43);--pk-accent-ink:var(--accent-ink,#fff);--pk-soft:var(--accent-soft,#dbeadf);--pk-good:var(--good,#0b7a43);--pk-bad:var(--bad,#b3261e);--pk-warn:var(--warn,#8a5a00);--pk-code:var(--code-bg,#f0f0ea);color:var(--pk-ink);font-size:14px;line-height:1.45}
+.pk *{box-sizing:border-box}
+.pk h2{font-size:18px;margin:0 0 4px}.pk h3{font-size:15px;margin:0}.pk h4{font-size:12px;margin:12px 4px 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--pk-ink3)}
+.pk p{margin:0}.pk .sub{color:var(--pk-ink2);margin-bottom:12px;max-width:80ch}
+.pk .muted{color:var(--pk-ink3)}.pk .tiny{font-size:12px}.pk .mono,.pk code{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size:12.5px}
+.pk .card{background:var(--pk-panel);border:1px solid var(--pk-line);border-radius:var(--r,8px);padding:12px;margin-bottom:12px}
+.pk .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pk .col{display:flex;flex-direction:column;gap:8px}.pk .grow{flex:1 1 220px;min-width:0}
+.pk input,.pk select,.pk textarea{width:100%;font:inherit;color:var(--pk-ink);background:var(--pk-field);border:1px solid var(--pk-line);border-radius:var(--r,6px);padding:7px 9px;min-width:0}
+.pk textarea{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:12.5px;min-height:70px;resize:vertical}
+.pk input:focus,.pk select:focus,.pk textarea:focus{outline:2px solid var(--pk-accent);outline-offset:0}
+.pk input[type=checkbox]{width:auto}
+.pk button{font:inherit;cursor:pointer;border:1px solid var(--pk-line);background:var(--pk-panel2);color:var(--pk-ink);border-radius:var(--r,6px);padding:6px 12px;white-space:nowrap}
+.pk button:hover{border-color:var(--pk-accent)}.pk button:disabled{opacity:.55;cursor:default}
+.pk button.primary{background:var(--pk-accent);color:var(--pk-accent-ink);border-color:var(--pk-accent)}
+.pk button.sm{padding:3px 9px;font-size:12.5px}
+.pk .chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--pk-line);background:var(--pk-panel2);color:var(--pk-ink2);white-space:nowrap}
+.pk .chip.ok{color:var(--pk-good);border-color:var(--pk-good)}.pk .chip.bad{color:var(--pk-bad);border-color:var(--pk-bad)}.pk .chip.warn{color:var(--pk-warn);border-color:var(--pk-warn)}.pk .chip.on{background:var(--pk-soft);color:var(--pk-ink)}
+.pk .notice{border:1px solid var(--pk-line);border-left:4px solid var(--pk-accent);background:var(--pk-panel2);border-radius:var(--r,6px);padding:8px 10px;margin-bottom:12px}
+.pk .notice.bad{border-left-color:var(--pk-bad)}.pk .notice.warn{border-left-color:var(--pk-warn)}
+.pk .method{display:inline-block;min-width:46px;text-align:center;font-weight:700;font-size:11px;padding:1px 5px;border-radius:4px;background:var(--pk-panel2);border:1px solid var(--pk-line)}
+.pk .m-GET{color:var(--pk-good)}.pk .m-POST{color:var(--pk-accent)}.pk .m-PUT,.pk .m-PATCH{color:var(--pk-warn)}.pk .m-DELETE{color:var(--pk-bad)}
+.pk .set{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--pk-line)}
+.pk .set:first-child{border-top:0}
+.pk .set .lab b{display:block}.pk .set .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pk .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.pk .tabs button.on{background:var(--pk-accent);color:var(--pk-accent-ink);border-color:var(--pk-accent)}
+.pk .xp{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:12px;align-items:start}
+.pk .xp .list{max-height:72vh;overflow:auto;padding:6px}
+.pk .xp .item{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.pk .xp .item:hover{background:var(--pk-panel2)}.pk .xp .item.on{background:var(--pk-soft)}.pk .xp .item span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk pre{margin:0;background:var(--pk-code);border:1px solid var(--pk-line);border-radius:var(--r,6px);padding:10px;overflow:auto;max-height:420px;font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+.pk .stat{font-weight:700}.pk .s2{color:var(--pk-good)}.pk .s4{color:var(--pk-warn)}.pk .s5{color:var(--pk-bad)}
+.pk .vars .row{flex-wrap:nowrap}.pk .vars code{min-width:150px}
+.pk-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;background:#1c211e;color:#fff;padding:9px 14px;border-radius:8px;font:14px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw}
+.pk-toast.bad{background:#b3261e}
+@container (max-width:760px){.pk .xp{grid-template-columns:1fr}.pk .set{grid-template-columns:1fr}.pk .set .acts{justify-content:flex-start}}
+`;
+
+  function style() {
+    if (document.getElementById('pk-style')) return;
+    const s = document.createElement('style');
+    s.id = 'pk-style';
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (k === 'value') el.value = v;
+      else if (v === true) el.setAttribute(k, '');
+      else el.setAttribute(k, v);
+    }
+    add(el, kids);
+    return el;
+  }
+  function add(el, kids) {
+    for (const c of kids) {
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) add(el, c);
+      else el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+  }
+  function clear(el) { el.replaceChildren(); return el; }
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage may be blocked */ } }
+  };
+
+  let toastTimer = null;
+  function toast(msg, bad) {
+    document.querySelectorAll('.pk-toast').forEach((n) => n.remove());
+    const t = h('div', { class: 'pk-toast' + (bad ? ' bad' : ''), role: 'status' }, msg);
+    document.body.appendChild(t);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.remove(), bad ? 6000 : 2600);
+  }
+
+  const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+
+  function unwrap(d) { return d && typeof d === 'object' && 'data' in d && ('success' in d || 'message' in d) ? d.data : d; }
+
+  function tokenChoices(cfg) {
+    let list = [];
+    try { list = (cfg.tokens ? cfg.tokens() : []) || []; } catch (e) { list = []; }
+    return list.filter((t) => t && t.token);
+  }
+  function tokenPicker(cfg, key, preferAdmin) {
+    const pasted = h('input', { type: 'password', placeholder: 'Paste a token', autocomplete: 'off', value: store.get(key + '-pasted', '') });
+    const sel = h('select');
+    const draw = () => {
+      const keep = sel.value;
+      clear(sel);
+      const list = tokenChoices(cfg);
+      list.forEach((t) => sel.appendChild(h('option', { value: t.id }, t.label)));
+      sel.appendChild(h('option', { value: '__pasted' }, 'A token I paste'));
+      sel.appendChild(h('option', { value: '__none' }, 'No token'));
+      const want = keep || (preferAdmin ? (list.find((t) => /admin/i.test(t.role || t.label)) || list[0] || {}).id : (list[0] || {}).id);
+      sel.value = [...sel.options].some((o) => o.value === want) ? want : (list.length ? list[0].id : '__pasted');
+      pasted.style.display = sel.value === '__pasted' ? '' : 'none';
+    };
+    sel.addEventListener('change', () => { pasted.style.display = sel.value === '__pasted' ? '' : 'none'; });
+    pasted.addEventListener('input', () => store.set(key + '-pasted', pasted.value.trim()));
+    draw();
+    return {
+      el: h('div', { class: 'col' }, sel, pasted),
+      redraw: draw,
+      set(id) { if ([...sel.options].some((o) => o.value === id)) { sel.value = id; pasted.style.display = id === '__pasted' ? '' : 'none'; } },
+      choose(mode) {
+        const list = tokenChoices(cfg);
+        let id = (list[0] || {}).id || '__pasted';
+        if (mode === 'none') id = '__none';
+        else if (mode === 'admin') { const t = list.find((x) => /admin/i.test(x.role || x.label)); if (t) id = t.id; }
+        sel.value = id;
+        pasted.style.display = id === '__pasted' ? '' : 'none';
+      },
+      pick() {
+        if (sel.value === '__none') return '';
+        if (sel.value === '__pasted') return pasted.value.trim();
+        const t = tokenChoices(cfg).find((x) => x.id === sel.value);
+        return t ? t.token : '';
+      },
+      select: sel
+    };
+  }
+
+  /* ============================== admin settings ============================== */
+
+  K.settings = function (root, cfg) {
+    style();
+    const key = (cfg.storeKey || 'pk') + '-set';
+    const wrap = h('div', { class: 'pk' });
+    root.appendChild(wrap);
+    const picker = tokenPicker(cfg, key, true);
+    const groupsBox = h('div');
+    const infoBox = h('div');
+    const filter = h('input', { type: 'text', placeholder: 'Filter settings by name, key, .env name or group', spellcheck: 'false' });
+    const state = { rows: [], group: '', info: null };
+    const label = cfg.title || 'this service';
+
+    const url = () => String(cfg.url()).replace(/\/+$/, '');
+    async function call(method, path, body) {
+      const tok = picker.pick();
+      const headers = { Accept: 'application/json' };
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      const opts = { method, headers };
+      if (body !== undefined) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+      let res;
+      try { res = await fetch(url() + path, opts); } catch (e) {
+        throw new Error('Could not reach ' + url() + '. Is the service running, and does it allow this page in CORS_ALLOWED_ORIGINS?');
+      }
+      let data = null;
+      const text = await res.text();
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = { message: text.slice(0, 200) }; }
+      if (res.status === 401 || res.status === 403) throw new Error((data && data.message) || 'Sign in as an administrator first (the ' + res.status + ' answer means this token is not an admin token).');
+      if (!res.ok) throw new Error((data && (data.message || data.error)) || 'The service answered ' + res.status);
+      return data;
+    }
+
+    async function load() {
+      clear(groupsBox).appendChild(h('p', { class: 'muted' }, 'Loading settings...'));
+      try {
+        const out = unwrap(await call('GET', ''));
+        state.info = out && out.service ? out.service : null;
+        state.rows = out && Array.isArray(out.settings) ? out.settings : [];
+        drawInfo();
+        draw();
+      } catch (e) {
+        clear(groupsBox).appendChild(h('div', { class: 'notice bad' }, e.message));
+        clear(infoBox);
+      }
+    }
+
+    function drawInfo() {
+      clear(infoBox);
+      const i = state.info;
+      if (!i) return;
+      const up = typeof i.uptimeSeconds === 'number' ? (i.uptimeSeconds >= 3600 ? Math.floor(i.uptimeSeconds / 3600) + ' h ' : '') + Math.floor((i.uptimeSeconds % 3600) / 60) + ' min' : '';
+      const pending = Array.isArray(i.pendingRestart) ? i.pendingRestart : [];
+      infoBox.appendChild(h('div', { class: 'row', style: { marginBottom: '10px' } },
+        h('span', { class: 'chip on' }, i.service || label),
+        up ? h('span', { class: 'chip' }, 'up ' + up) : null,
+        i.profiles && i.profiles.length ? h('span', { class: 'chip' }, 'profile ' + i.profiles.join(', ')) : null,
+        i.javaVersion ? h('span', { class: 'chip' }, 'Java ' + i.javaVersion) : null,
+        h('span', { class: 'chip' }, (i.savedCount || 0) + ' saved of ' + (i.settingsCount || state.rows.length)),
+        pending.length ? h('span', { class: 'chip warn', title: pending.join(', ') }, pending.length + ' waiting for a restart') : null));
+    }
+
+    function control(r) {
+      const v = r.value == null ? '' : String(r.value);
+      if (r.kind === 'switch') {
+        const on = ['true', '1', 'yes', 'on'].includes(v.toLowerCase());
+        return h('select', null, h('option', { value: 'true', selected: on }, 'On'), h('option', { value: 'false', selected: !on }, 'Off'));
+      }
+      if (r.kind === 'choice' && Array.isArray(r.choices) && r.choices.length) {
+        const opts = r.choices.slice();
+        if (v && !opts.includes(v)) opts.unshift(v);
+        return h('select', null, opts.map((c) => h('option', { value: c, selected: c === v }, c)));
+      }
+      return h('input', { type: r.kind === 'number' ? 'number' : 'text', value: v, spellcheck: 'false', placeholder: r.envValue ? 'the .env value is ' + r.envValue : '' });
+    }
+
+    function row(r) {
+      const input = control(r);
+      const save = h('button', { class: 'sm primary', type: 'button' }, 'Save');
+      const reset = h('button', { class: 'sm', type: 'button', title: 'Delete the saved value, so the .env value applies again' }, 'Use .env value');
+      reset.disabled = !r.overridden;
+      const chips = h('div', { class: 'row', style: { marginTop: '4px', gap: '4px' } },
+        r.overridden ? h('span', { class: 'chip on', title: r.updatedBy ? 'by ' + r.updatedBy + (r.updatedAt ? ' at ' + r.updatedAt : '') : '' }, 'saved in the database') : h('span', { class: 'chip' }, 'from .env'),
+        r.restart ? h('span', { class: 'chip warn' }, 'restart needed') : h('span', { class: 'chip ok' }, 'applies at once'),
+        r.pendingRestart ? h('span', { class: 'chip bad' }, 'waiting for a restart') : null);
+      const el = h('div', { class: 'set' },
+        h('div', { class: 'lab' }, h('b', null, r.label || r.key), h('code', { class: 'muted' }, r.key + (r.envName ? '  ·  ' + r.envName : '')),
+          r.description ? h('div', { class: 'muted tiny' }, r.description) : null, chips),
+        h('div', null, input),
+        h('div', { class: 'acts' }, save, reset));
+      const done = (nr, msg) => {
+        const i = state.rows.findIndex((x) => x.key === r.key);
+        if (nr && typeof nr === 'object' && nr.key) { if (i >= 0) state.rows[i] = nr; toast(msg); draw(); } else { toast(msg); load(); }
+      };
+      save.addEventListener('click', async () => {
+        save.disabled = true;
+        try { const res = await call('PUT', '/' + encodeURIComponent(r.key), { value: input.value }); done(unwrap(res), (res && res.message) || 'Saved'); }
+        catch (e) { toast(e.message, true); } finally { save.disabled = false; }
+      });
+      reset.addEventListener('click', async () => {
+        reset.disabled = true;
+        try { const res = await call('DELETE', '/' + encodeURIComponent(r.key)); done(unwrap(res), (res && res.message) || 'Reset'); }
+        catch (e) { toast(e.message, true); reset.disabled = false; }
+      });
+      return el;
+    }
+
+    function draw() {
+      clear(groupsBox);
+      const q = filter.value.trim().toLowerCase();
+      const all = state.rows;
+      const names = [...new Set(all.map((r) => r.group || 'Other'))];
+      const tabs = h('div', { class: 'tabs' }, h('button', { type: 'button', class: state.group === '' ? 'on' : '', onclick: () => { state.group = ''; draw(); } }, 'All (' + all.length + ')'),
+        names.map((g) => h('button', { type: 'button', class: state.group === g ? 'on' : '', onclick: () => { state.group = g; draw(); } }, g + ' (' + all.filter((r) => (r.group || 'Other') === g).length + ')')));
+      groupsBox.appendChild(tabs);
+      let shown = 0;
+      names.filter((g) => !state.group || state.group === g).forEach((g) => {
+        const rows = all.filter((r) => (r.group || 'Other') === g && (!q || (r.label + ' ' + r.key + ' ' + (r.envName || '') + ' ' + (r.description || '') + ' ' + g).toLowerCase().includes(q)));
+        if (!rows.length) return;
+        shown += rows.length;
+        groupsBox.appendChild(h('div', { class: 'card' }, h('h3', { style: { marginBottom: '4px' } }, g), rows.map(row)));
+      });
+      if (!shown) groupsBox.appendChild(h('div', { class: 'notice' }, all.length ? 'No setting matches the filter.' : 'The service sent no settings.'));
+    }
+
+    filter.addEventListener('input', draw);
+    wrap.append(
+      h('h2', null, 'Admin settings'),
+      h('p', { class: 'sub' }, 'The settings of ' + label + '. A value saved here wins over .env; "Use .env value" deletes it. Switches and live settings apply at once, the rest are marked "restart needed". Passwords, secrets and keys are not listed on purpose: they stay in .env.'),
+      h('div', { class: 'card' }, h('div', { class: 'row' },
+        h('div', { class: 'grow', style: { minWidth: '240px' } }, h('div', { class: 'muted tiny' }, 'Sign in used (needs the ADMIN role)'), picker.el),
+        h('div', { class: 'grow', style: { minWidth: '240px' } }, h('div', { class: 'muted tiny' }, 'Filter'), filter),
+        h('button', { class: 'primary', type: 'button', onclick: () => { picker.redraw(); load(); } }, 'Load settings')),
+        h('div', { class: 'muted tiny', style: { marginTop: '6px' } }, 'Address: ', h('code', null, url()))),
+      infoBox, groupsBox);
+    groupsBox.appendChild(h('p', { class: 'muted' }, 'Press "Load settings".'));
+    if (tokenChoices(cfg).length) load();
+  };
+
+  /* ============================== every request ============================== */
+
+  K.explorer = function (root, cfg) {
+    style();
+    const key = (cfg.storeKey || 'pk') + '-xp';
+    const catalog = cfg.catalog || [];
+    const wrap = h('div', { class: 'pk' });
+    root.appendChild(wrap);
+    const picker = tokenPicker(cfg, key, false);
+    const search = h('input', { type: 'text', placeholder: 'Search by name, method or path', spellcheck: 'false' });
+    const listEl = h('div', { class: 'card list' });
+    const editor = h('div');
+    let selected = -1;
+
+    function context() {
+      const ctx = Object.assign({}, cfg.defaults || {});
+      try { Object.assign(ctx, cfg.vars ? cfg.vars() : {}); } catch (e) { /* the console may not be ready */ }
+      Object.assign(ctx, store.get(key + '-vars', {}));
+      return ctx;
+    }
+    function builtin(n) {
+      if (n === '$guid' || n === '$randomUUID') return uid();
+      if (n === '$timestamp') return String(Math.floor(Date.now() / 1000));
+      if (n === '$isoTimestamp') return new Date().toISOString();
+      if (n === '$randomInt') return String(Math.floor(Math.random() * 1000));
+      return undefined;
+    }
+    function fill(str, ctx, missing) {
+      let out = String(str == null ? '' : str);
+      for (let pass = 0; pass < 4 && /\{\{/.test(out); pass++) {
+        let changed = false;
+        out = out.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, n) => {
+          const b = builtin(n);
+          if (b !== undefined) { changed = true; return b; }
+          const v = ctx[n];
+          if (v !== undefined && v !== null && v !== '') { changed = true; return String(v); }
+          return m;
+        });
+        if (!changed) break;
+      }
+      if (missing) (out.match(/\{\{\s*[^}$]+?\s*\}\}/g) || []).forEach((m) => missing.push(m.replace(/[{}\s]/g, '')));
+      return out;
+    }
+    function names(text) { return [...new Set((String(text).match(/\{\{\s*[^}$]+?\s*\}\}/g) || []).map((m) => m.replace(/[{}\s]/g, '')))]; }
+
+    function headersText(e) { return (e.h || []).map((x) => x[0] + ': ' + x[1]).join('\n'); }
+
+    function drawList() {
+      clear(listEl);
+      const q = search.value.trim().toLowerCase();
+      let folder = null, n = 0;
+      catalog.forEach((e, i) => {
+        if (q && !((e.n + ' ' + e.m + ' ' + e.u + ' ' + e.f).toLowerCase().includes(q))) return;
+        n++;
+        if (e.f !== folder) { folder = e.f; listEl.appendChild(h('h4', null, folder)); }
+        listEl.appendChild(h('div', { class: 'item' + (i === selected ? ' on' : ''), onclick: () => { selected = i; drawList(); drawEditor(e); } },
+          h('span', { class: 'method m-' + e.m }, e.m), h('span', { title: e.n }, e.n)));
+      });
+      if (!n) listEl.appendChild(h('p', { class: 'muted', style: { padding: '8px' } }, 'No request matches.'));
+    }
+
+    function curl(method, url, hd, body) {
+      const parts = ["curl -X " + method + " '" + url.replace(/'/g, "'\\''") + "'"];
+      Object.keys(hd).forEach((k) => parts.push("-H '" + (k + ': ' + hd[k]).replace(/'/g, "'\\''") + "'"));
+      if (typeof body === 'string' && body) parts.push("--data-raw '" + body.replace(/'/g, "'\\''") + "'");
+      return parts.join(' \\\n  ');
+    }
+
+    function drawEditor(e) {
+      clear(editor);
+      const method = h('select', null, ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].map((m) => h('option', { value: m, selected: m === e.m }, m)));
+      const url = h('input', { type: 'text', class: 'mono', value: e.u, spellcheck: 'false' });
+      const headers = h('textarea', { spellcheck: 'false' }, headersText(e));
+      picker.redraw();
+      picker.choose(e.a === 'none' || e.a === 'noauth' ? 'none' : /admin/.test(e.a || '') ? 'admin' : '');
+      let bodyEl = null; const formRows = [];
+      if (e.b && e.b.m === 'raw') bodyEl = h('textarea', { spellcheck: 'false', style: { minHeight: '140px' } }, e.b.r || '');
+      if (e.b && e.b.m === 'urlencoded') bodyEl = h('textarea', { spellcheck: 'false' }, (e.b.f || []).map((x) => x.k + '=' + x.v).join('\n'));
+      if (e.b && e.b.m === 'form') {
+        bodyEl = h('div', { class: 'col' });
+        (e.b.f || []).forEach((r) => {
+          const inp = r.t === 'file' ? h('input', { type: 'file', multiple: true }) : h('textarea', { spellcheck: 'false', style: { minHeight: (r.v || '').length > 60 ? '150px' : '40px' } }, r.v || '');
+          formRows.push({ r, inp });
+          bodyEl.appendChild(h('div', null, h('div', { class: 'muted tiny' }, r.k + (r.t === 'file' ? ' (file)' : '')), inp));
+        });
+      }
+      const out = h('div');
+      const usedBox = h('div', { class: 'vars' });
+      const drawUsed = () => {
+        clear(usedBox);
+        const used = names(url.value + '\n' + headers.value + '\n' + (bodyEl && bodyEl.value !== undefined ? bodyEl.value : formRows.map((x) => x.inp.value || '').join('\n')));
+        if (!used.length) return;
+        const ctx = context();
+        const custom = store.get(key + '-vars', {});
+        const box = h('details', { class: 'card', open: used.some((n) => !ctx[n]) },
+          h('summary', { style: { cursor: 'pointer', fontWeight: 700 } }, 'Variables in this request (' + used.length + ')'),
+          h('p', { class: 'muted tiny', style: { margin: '6px 0' } }, 'Empty ones are not known yet. Type a value once and every request that uses the same name picks it up.'));
+        used.forEach((n) => {
+          const inp = h('input', { type: 'text', value: custom[n] !== undefined ? custom[n] : (ctx[n] === undefined ? '' : ctx[n]), placeholder: 'value of ' + n, spellcheck: 'false' });
+          inp.addEventListener('change', () => { const c = store.get(key + '-vars', {}); if (inp.value === '') delete c[n]; else c[n] = inp.value; store.set(key + '-vars', c); });
+          box.appendChild(h('div', { class: 'row', style: { marginBottom: '4px' } }, h('code', null, n), h('div', { class: 'grow' }, inp)));
+        });
+        usedBox.appendChild(box);
+      };
+      [url, headers].forEach((x) => x.addEventListener('change', drawUsed));
+      if (bodyEl && bodyEl.addEventListener) bodyEl.addEventListener('change', drawUsed);
+
+      const build = () => {
+        const missing = [], ctx = context();
+        const finalUrl = fill(url.value.trim(), ctx, missing);
+        const hd = {};
+        headers.value.split('\n').forEach((line) => { const i = line.indexOf(':'); if (i > 0) hd[line.slice(0, i).trim()] = fill(line.slice(i + 1).trim(), ctx, missing); });
+        const tok = picker.pick();
+        if (tok && !Object.keys(hd).some((k) => k.toLowerCase() === 'authorization')) hd.Authorization = 'Bearer ' + tok;
+        const opts = { method: method.value, headers: hd };
+        let bodyText = '';
+        if (e.b && e.b.m === 'raw' && bodyEl.value.trim() && !/^(GET|HEAD)$/.test(method.value)) {
+          bodyText = fill(bodyEl.value, ctx, missing); opts.body = bodyText;
+          if (!Object.keys(hd).some((k) => k.toLowerCase() === 'content-type')) hd['Content-Type'] = 'application/json';
+        } else if (e.b && e.b.m === 'urlencoded') {
+          const p = new URLSearchParams();
+          bodyEl.value.split('\n').forEach((line) => { const i = line.indexOf('='); if (i > 0) p.append(line.slice(0, i), fill(line.slice(i + 1), ctx, missing)); });
+          bodyText = p.toString(); opts.body = bodyText; hd['Content-Type'] = 'application/x-www-form-urlencoded';
+        } else if (e.b && e.b.m === 'form') {
+          const fd = new FormData();
+          formRows.forEach(({ r, inp }) => {
+            if (r.t === 'file') [...inp.files].forEach((f) => fd.append(r.k, f, f.name));
+            else { const val = fill(inp.value, ctx, missing); if (/^\s*[{[]/.test(val)) fd.append(r.k, new Blob([val], { type: 'application/json' })); else fd.append(r.k, val); }
+          });
+          opts.body = fd;
+        }
+        return { finalUrl, hd, opts, bodyText, missing };
+      };
+
+      const send = async (btn) => {
+        const { finalUrl, hd, opts, missing } = build();
+        if (missing.length) toast('Not filled in yet: ' + [...new Set(missing)].join(', '), true);
+        btn.disabled = true;
+        const t0 = performance.now();
+        try {
+          let res;
+          try { res = await fetch(finalUrl, opts); } catch (err) {
+            clear(out).appendChild(h('div', { class: 'notice bad' }, 'Could not reach ' + finalUrl.split('?')[0] + '. Is the service running, and does it allow this page in CORS_ALLOWED_ORIGINS?'));
+            return;
+          }
+          const ms = Math.round(performance.now() - t0);
+          const type = res.headers.get('content-type') || '';
+          const blob = await res.blob();
+          const asText = /json|text|xml|javascript|html|csv/.test(type) || blob.size === 0;
+          let shown = '';
+          if (asText) {
+            shown = await blob.text();
+            if (/json/.test(type)) { try { shown = JSON.stringify(JSON.parse(shown), null, 2); } catch (err) { /* keep text */ } }
+          }
+          const cls = res.status >= 500 ? 's5' : res.status >= 400 ? 's4' : 's2';
+          const dl = !asText ? h('button', { class: 'sm', type: 'button', onclick: () => { const a = h('a', { href: URL.createObjectURL(blob), download: (e.n || 'download').replace(/\W+/g, '-') }); document.body.appendChild(a); a.click(); a.remove(); } }, 'Download ' + blob.size + ' bytes') : null;
+          clear(out).append(
+            h('div', { class: 'row', style: { margin: '10px 0 6px' } }, h('span', { class: 'stat ' + cls }, res.status + ' ' + (res.statusText || '')), h('span', { class: 'chip' }, ms + ' ms'),
+              h('span', { class: 'chip' }, blob.size + ' bytes'), type ? h('span', { class: 'chip' }, type.split(';')[0]) : null, dl),
+            asText ? h('pre', null, shown || '(empty body)') : h('p', { class: 'muted' }, 'The answer is a file (' + (type || 'binary') + ').'),
+            h('details', null, h('summary', { class: 'muted tiny', style: { cursor: 'pointer' } }, 'Response headers'), h('pre', null, [...res.headers.entries()].map(([k, v]) => k + ': ' + v).join('\n'))));
+        } finally { btn.disabled = false; }
+      };
+
+      const sendBtn = h('button', { class: 'primary', type: 'button' }, 'Send');
+      sendBtn.addEventListener('click', () => send(sendBtn));
+      const copy = h('button', { type: 'button', onclick: () => {
+        const b = build();
+        const text = curl(b.opts.method, b.finalUrl, b.hd, b.bodyText);
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('cURL copied'), () => { clear(out).appendChild(h('pre', null, text)); });
+      } }, 'Copy cURL');
+
+      editor.append(h('div', { class: 'card' },
+        h('div', { class: 'row', style: { justifyContent: 'space-between', marginBottom: '8px' } }, h('h3', null, e.n), h('span', { class: 'chip' }, e.f)),
+        h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, h('div', { style: { width: '112px' } }, method), h('div', { class: 'grow' }, url), sendBtn, copy),
+        h('div', { class: 'row', style: { marginTop: '10px', alignItems: 'flex-start' } },
+          h('div', { class: 'grow', style: { minWidth: '220px' } }, h('div', { class: 'muted tiny' }, 'Sign in used'), picker.el),
+          h('div', { class: 'grow', style: { minWidth: '220px' } }, h('div', { class: 'muted tiny' }, 'Headers'), headers)),
+        bodyEl ? h('div', { style: { marginTop: '10px' } }, h('div', { class: 'muted tiny' }, 'Body'), bodyEl) : null,
+        out), usedBox);
+      drawUsed();
+    }
+
+    search.addEventListener('input', drawList);
+    const folders = new Set(catalog.map((e) => e.f)).size;
+    wrap.append(
+      h('h2', null, 'Every request'),
+      h('p', { class: 'sub' }, catalog.length + ' requests in ' + folders + ' groups, taken from the Postman collection of ' + (cfg.title || 'this service') + '. Pick one, change anything and send it. {{variables}} come from this console, then from the values you type here.'),
+      h('div', { class: 'xp' }, h('div', { class: 'col' }, search, listEl), h('div', null, editor)));
+    drawList();
+    editor.appendChild(h('div', { class: 'notice' }, 'Pick a request on the left.'));
+  };
+})();
+</script>
+<!-- premisave-kit:end -->
 <script>
 'use strict';
 /* ============================================================
@@ -2374,6 +2860,20 @@ window.addEventListener('unhandledrejection', e => { try { toast('Unexpected err
 if (!THEMES.some(t => t.id === currentTheme())) document.documentElement.setAttribute('data-theme', 'daylight');
 S.theme = currentTheme();
 socHandleReturn();
+/* premisave-kit:adapter begin */
+(function () {
+  const data = JSON.parse(document.getElementById('pk-catalog').textContent);
+  NAV.splice(NAV.map((n) => n[0]).lastIndexOf('Tools') + 1, 0, ['Tools', 'kit-settings', 'Portal switch', 'shield'], ['Tools', 'kit-requests', 'Every request', 'list']);
+  const tokens = () => Object.entries(S.sessions).filter(([, s]) => s && s.token).map(([k, s]) => ({ id: k, role: s.role || '', token: s.token,
+    label: k + (k === S.active ? ' (active)' : '') })).sort((a, b) => (b.id === S.active) - (a.id === S.active));
+  const base = () => String(S.cfg.dev || '').replace(/\/+$/, '');
+  const common = { storeKey: 'dc', title: 'the developer service', tokens, catalog: data.catalog, defaults: data.defaults,
+    vars: () => Object.assign({}, S.vars, { base_url_dev: base(), access_token: (session() || {}).token || '' }) };
+  // The portal switch is for Premisave administrators, so it wants a Premisave admin token: paste one from the auth service.
+  PAGES['kit-settings'] = () => { const r = h('div'); PremisaveKit.settings(r, Object.assign({}, common, { title: 'the developer service (the portal switch, for Premisave administrators)', url: () => base() + '/platform/v1/settings' })); return r; };
+  PAGES['kit-requests'] = () => { const r = h('div'); PremisaveKit.explorer(r, common); return r; };
+})();
+/* premisave-kit:adapter end */
 renderApp();
 socResume();
 

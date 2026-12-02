@@ -6,6 +6,8 @@ Requests for every endpoint of the Developer service, and the environment that g
 |---|---|
 | `Premisave_Developer_Service.postman_collection.json` | The requests of the Developer service |
 | `Premisave_Developer_Local.postman_environment.json` | Its local environment |
+| `premisave-backend.postman_collection.json` | Every service in one collection, including the wallet commercial API |
+| `premisave-local.postman_environment.json` | The environment of that collection |
 
 ## Use
 
