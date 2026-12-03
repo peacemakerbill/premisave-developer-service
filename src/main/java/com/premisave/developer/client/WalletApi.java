@@ -6,8 +6,10 @@ import com.premisave.developer.enums.ErrorCode;
 import com.premisave.developer.exception.DeveloperException;
 import com.premisave.developer.model.DeveloperApp;
 import com.premisave.developer.model.Limits;
+import com.premisave.developer.util.JsonValues;
 
 import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.net.URLEncoder;
@@ -88,37 +90,34 @@ public class WalletApi {
         return m;
     }
 
-    @SuppressWarnings("unchecked")
     private Map<String, Object> call(String method, String path, Map<String, Object> body) {
         byte[] payload = body == null ? null : json.writeValueAsString(body).getBytes(StandardCharsets.UTF_8);
         Map<String, String> headers = body == null ? Map.of() : Map.of("Content-Type", "application/json");
         WalletClient.Reply reply = client.send(client.config().baseUrl(), method, path, headers, payload, null);
         Map<String, Object> envelope;
         try {
-            envelope = json.readValue(reply.text(), Map.class);
+            envelope = json.readValue(reply.text(), new TypeReference<Map<String, Object>>() {});
         } catch (RuntimeException e) {
             throw new DeveloperException(ErrorCode.UPSTREAM_UNAVAILABLE,
                     "The wallet service answered " + reply.status() + " with something this service cannot read");
         }
         Object data = envelope == null ? null : envelope.get("data");
         if (reply.status() / 100 == 2) {
-            return data instanceof Map<?, ?> m ? (Map<String, Object>) m : Map.of();
+            return JsonValues.asMap(data);
         }
         throw translate(reply.status(), envelope);
     }
 
     /** Turns the wallet service's error envelope into this service's exception, keeping its code and extra fields. */
-    @SuppressWarnings("unchecked")
     static DeveloperException translate(int status, Map<String, Object> envelope) {
         String message = envelope != null && envelope.get("message") != null ? String.valueOf(envelope.get("message"))
                 : "The wallet service refused the request";
-        Map<String, Object> data = envelope != null && envelope.get("data") instanceof Map<?, ?> m
-                ? (Map<String, Object>) m : Map.of();
+        Map<String, Object> data = envelope == null ? Map.of() : JsonValues.asMap(envelope.get("data"));
         ErrorCode code = codeOf(String.valueOf(data.get("code")), status);
         DeveloperException ex = new DeveloperException(code, message);
         data.forEach((k, v) -> {
             if (k.equals("details") && v instanceof List<?> d) {
-                ex.withDetails((List<Map<String, String>>) d);
+                ex.withDetails(JsonValues.asTextMaps(d));
             } else if (!k.equals("code") && !k.equals("requestId")) {
                 ex.with(k, v);
             }

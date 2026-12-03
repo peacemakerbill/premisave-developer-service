@@ -13,6 +13,7 @@ import com.premisave.developer.exception.DeveloperException;
 import com.premisave.developer.model.Developer;
 import com.premisave.developer.security.JwtService;
 import com.premisave.developer.security.PasswordHasher;
+import com.premisave.developer.util.JsonValues;
 
 import org.junit.jupiter.api.Test;
 
@@ -81,9 +82,8 @@ class OAuthServiceTest {
         return service.signIn(provider, "token-1");
     }
 
-    @SuppressWarnings("unchecked")
     private static Map<String, Object> developerOf(Map<String, Object> s) {
-        return (Map<String, Object>) s.get("developer");
+        return JsonValues.asMap(s.get("developer"));
     }
 
     private Developer localAccount(String email, boolean verified) {
@@ -102,11 +102,10 @@ class OAuthServiceTest {
     // ---- the way in
 
     @Test
-    @SuppressWarnings("unchecked")
     void theProviderListShowsWhatIsSwitchedOnWithPublicClientIdsOnly() {
         Map<String, Object> out = service.providers();
         assertEquals(java.util.List.of("google", "facebook", "github"), out.get("providers"));
-        Map<String, Object> ids = (Map<String, Object>) out.get("clientIds");
+        Map<String, Object> ids = JsonValues.asMap(out.get("clientIds"));
         assertEquals("gid", ids.get("google"));
         assertEquals("fid", ids.get("facebook"));
         assertEquals("hid", ids.get("github"));
@@ -114,7 +113,6 @@ class OAuthServiceTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     void anUnknownOrSwitchedOffProviderIsRefused() {
         assertEquals(ErrorCode.OAUTH_NOT_CONFIGURED, assertThrows(DeveloperException.class, () -> service.signIn("myspace", "t")).code());
         OAuthService off = new OAuthService(new OAuthClient(new com.premisave.developer.config.DeveloperProperties.OAuth(null, null, null), http),
@@ -123,7 +121,7 @@ class OAuthServiceTest {
             assertEquals(ErrorCode.OAUTH_NOT_CONFIGURED, assertThrows(DeveloperException.class, () -> off.signIn(p, "t")).code());
         }
         assertEquals(java.util.List.of(), off.providers().get("providers"));
-        assertTrue(((Map<String, Object>) off.providers().get("clientIds")).isEmpty());
+        assertTrue(JsonValues.asMap(off.providers().get("clientIds")).isEmpty());
         assertTrue(http.calls.isEmpty());
     }
 
@@ -505,8 +503,7 @@ class OAuthServiceTest {
         Map<String, Object> out = service.connect(d, "facebook", "token-1", null, null);
         assertTrue(ids.store.containsKey("facebook:f-9"));
         assertTrue(d.getAuthProviders().contains("facebook"));
-        @SuppressWarnings("unchecked")
-        java.util.List<Map<String, Object>> rows = (java.util.List<Map<String, Object>>) out.get("connections");
+        java.util.List<Map<String, Object>> rows = JsonValues.asMaps(out.get("connections"));
         assertEquals(1, rows.size());
         assertEquals("facebook", rows.get(0).get("provider"));
         assertEquals("other@example.com", rows.get(0).get("email"));

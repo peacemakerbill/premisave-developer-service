@@ -13,6 +13,7 @@ import com.premisave.developer.repository.DeveloperRepository;
 import com.premisave.developer.repository.EmailTokenRepository;
 import com.premisave.developer.repository.OAuthIdentityRepository;
 import com.premisave.developer.util.Ids;
+import com.premisave.developer.util.JsonValues;
 import com.premisave.developer.util.PersonNames;
 import com.premisave.developer.util.ProfileFields;
 import com.premisave.developer.util.SearchText;
@@ -283,12 +284,11 @@ public class AdminDeveloperService {
      * Finds businesses by name or merchant number for the staff member sharing one. With no text it lists the newest. A business
      * the account already has is marked so the picker can say so.
      */
-    @SuppressWarnings("unchecked")
     public Map<String, Object> searchBusinesses(String text, String developerId) {
         String q = SearchText.clean(text);
         Developer d = developerId == null || developerId.isBlank() ? null : accounts.require(developerId);
         Map<String, Object> data = wallet.searchMerchants(q == null ? "" : q, 15);
-        List<Map<String, Object>> raw = data.get("businesses") instanceof List<?> l ? (List<Map<String, Object>>) l : List.of();
+        List<Map<String, Object>> raw = JsonValues.asMaps(data.get("businesses"));
         List<Map<String, Object>> views = new ArrayList<>();
         for (Map<String, Object> merchant : raw) {
             Map<String, Object> view = new LinkedHashMap<>(BusinessViews.business(merchant));

@@ -31,19 +31,25 @@ public final class JsonReader {
     }
 
     /** The document as an object, or an error when it is anything else. */
-    @SuppressWarnings("unchecked")
     public static Map<String, Object> readObject(String json) {
-        Object v = read(json);
-        if (v instanceof Map<?, ?> m) return (Map<String, Object>) m;
-        throw new IllegalArgumentException("JSON object expected");
+        JsonReader r = new JsonReader(json);
+        r.ws();
+        if (r.peek() != '{') throw new IllegalArgumentException("JSON object expected");
+        Map<String, Object> v = r.object(0);
+        r.ws();
+        if (r.i != r.s.length()) throw r.bad();
+        return v;
     }
 
     /** The document as a list, or an error when it is anything else. */
-    @SuppressWarnings("unchecked")
     public static List<Object> readArray(String json) {
-        Object v = read(json);
-        if (v instanceof List<?> l) return (List<Object>) l;
-        throw new IllegalArgumentException("JSON array expected");
+        JsonReader r = new JsonReader(json);
+        r.ws();
+        if (r.peek() != '[') throw new IllegalArgumentException("JSON array expected");
+        List<Object> v = r.array(0);
+        r.ws();
+        if (r.i != r.s.length()) throw r.bad();
+        return v;
     }
 
     private Object value(int depth) {

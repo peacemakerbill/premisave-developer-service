@@ -18,6 +18,7 @@ import com.premisave.developer.repository.TransferRequestRepository;
 import com.premisave.developer.util.EmailTemplates;
 import com.premisave.developer.util.Hashing;
 import com.premisave.developer.util.Ids;
+import com.premisave.developer.util.JsonValues;
 import com.premisave.developer.util.MaskedEmail;
 import com.premisave.developer.view.TransferViews;
 
@@ -405,14 +406,11 @@ public class TransferService {
     }
 
     /** The wallet account on the application, else the business's contact address, else the fallback. */
-    @SuppressWarnings("unchecked")
     static String confirmationAddress(Map<String, Object> merchant, String fallback) {
-        if (merchant.get("onboarding") instanceof Map<?, ?> o) {
-            Map<String, Object> summary = (Map<String, Object>) o;
-            for (String key : new String[] {"walletAccount", "contactEmail"}) {
-                Object v = summary.get(key);
-                if (v != null && String.valueOf(v).contains("@")) return String.valueOf(v).trim();
-            }
+        Map<String, Object> summary = JsonValues.asMap(merchant.get("onboarding"));
+        for (String key : new String[] {"walletAccount", "contactEmail"}) {
+            Object v = summary.get(key);
+            if (v != null && String.valueOf(v).contains("@")) return String.valueOf(v).trim();
         }
         if (fallback != null && fallback.contains("@")) return fallback.trim();
         throw DeveloperException.invalidState(

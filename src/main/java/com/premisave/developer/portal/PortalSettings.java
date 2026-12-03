@@ -51,15 +51,15 @@ public class PortalSettings {
     private volatile long readAt;
     private volatile boolean read;
 
-    @SuppressWarnings("unchecked")
     PortalSettings(PortalSettingRepository repository, SettingsCatalog catalog, ConfigurableEnvironment environment, PortalSwitch portal) {
         this.repository = repository;
         this.catalog = catalog;
         this.environment = environment;
         this.portal = portal;
         PropertySource<?> existing = environment.getPropertySources().get(PortalSettingsBootListener.SOURCE_NAME);
-        if (existing != null && existing.getSource() instanceof Map<?, ?> map) {
-            this.live = (Map<String, Object>) map;
+        if (existing instanceof MapPropertySource shared) {
+            // The boot listener built it as a MapPropertySource, so its map is already typed.
+            this.live = shared.getSource();
         } else {
             this.live = new ConcurrentHashMap<>();
             environment.getPropertySources().addFirst(new MapPropertySource(PortalSettingsBootListener.SOURCE_NAME, live));

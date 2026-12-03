@@ -5,6 +5,7 @@ import com.premisave.developer.enums.ErrorCode;
 import com.premisave.developer.enums.MethodType;
 import com.premisave.developer.exception.DeveloperException;
 import com.premisave.developer.model.Limits;
+import com.premisave.developer.util.JsonValues;
 
 import java.math.BigDecimal;
 import java.util.EnumSet;
@@ -24,7 +25,6 @@ public record MerchantInfo(String merchantId, String merchantNumber, String sand
         return env == Environment.LIVE ? liveLimits : sandboxLimits;
     }
 
-    @SuppressWarnings("unchecked")
     public static MerchantInfo from(Map<String, Object> data) {
         if (data == null || data.get("merchantId") == null) {
             throw new DeveloperException(ErrorCode.UPSTREAM_UNAVAILABLE, "The wallet service returned an unexpected merchant");
@@ -39,7 +39,7 @@ public record MerchantInfo(String merchantId, String merchantNumber, String sand
                 }
             }
         }
-        Map<String, Object> limits = data.get("limits") instanceof Map<?, ?> m ? (Map<String, Object>) m : Map.of();
+        Map<String, Object> limits = JsonValues.asMap(data.get("limits"));
         return new MerchantInfo(
                 String.valueOf(data.get("merchantId")),
                 data.get("merchantNumber") == null ? null : String.valueOf(data.get("merchantNumber")),

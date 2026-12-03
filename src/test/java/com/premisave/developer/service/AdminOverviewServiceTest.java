@@ -9,6 +9,7 @@ import com.premisave.developer.exception.DeveloperException;
 import com.premisave.developer.model.Developer;
 import com.premisave.developer.model.TransferRequest;
 import com.premisave.developer.enums.DeveloperStatus;
+import com.premisave.developer.util.JsonValues;
 import com.premisave.developer.view.PageViews;
 
 import org.junit.jupiter.api.Test;
@@ -28,9 +29,8 @@ class AdminOverviewServiceTest {
     private final Developer boss = f.admin("adm_1", "boss@premisave.test");
     private final AdminActor bossActor = AdminActor.of(boss);
 
-    @SuppressWarnings("unchecked")
     private static Map<String, Object> section(Map<String, Object> stats, String name) {
-        return (Map<String, Object>) stats.get(name);
+        return JsonValues.asMap(stats.get(name));
     }
 
     @Test

@@ -1,5 +1,7 @@
 package com.premisave.developer.view;
 
+import com.premisave.developer.util.JsonValues;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +24,6 @@ public final class BusinessViews {
      * shared is true for a business the caller was given use of instead of applying for it. Its application is not shown,
      * because it belongs to the account that applied, and it is approved by definition, so the next step is an app.
      */
-    @SuppressWarnings("unchecked")
     public static Map<String, Object> business(Map<String, Object> merchant, boolean shared) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("businessId", merchant.get("merchantId"));
@@ -42,15 +43,16 @@ public final class BusinessViews {
         m.put("status", status);
 
         Object limits = merchant.get("limits");
-        if (limits instanceof Map<?, ?> l) {
+        if (limits instanceof Map<?, ?>) {
+            Map<String, Object> l = JsonValues.asMap(limits);
             Map<String, Object> shown = new LinkedHashMap<>();
-            shown.put("sandbox", ((Map<String, Object>) l).get("sandbox"));
-            shown.put("production", ((Map<String, Object>) l).get("live"));
+            shown.put("sandbox", l.get("sandbox"));
+            shown.put("production", l.get("live"));
             m.put("limits", shown);
         }
 
         Map<String, Object> application = shared ? null
-                : merchant.get("onboarding") instanceof Map<?, ?> o ? withoutInternals((Map<String, Object>) o) : null;
+                : merchant.get("onboarding") instanceof Map<?, ?> o ? withoutInternals(JsonValues.asMap(o)) : null;
         m.put("application", application);
         m.put("nextStep", nextStep(shared ? Map.of("status", "APPROVED") : application, production));
         m.put("createdAt", merchant.get("createdAt"));

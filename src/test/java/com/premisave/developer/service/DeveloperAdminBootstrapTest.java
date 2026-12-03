@@ -9,6 +9,7 @@ import com.premisave.developer.enums.DeveloperRole;
 import com.premisave.developer.model.Developer;
 import com.premisave.developer.security.JwtService;
 import com.premisave.developer.security.PasswordHasher;
+import com.premisave.developer.util.JsonValues;
 
 import org.junit.jupiter.api.Test;
 
@@ -53,9 +54,8 @@ class DeveloperAdminBootstrapTest {
         return d;
     }
 
-    @SuppressWarnings("unchecked")
     private static Map<String, Object> accountOf(Map<String, Object> session) {
-        return (Map<String, Object>) session.get("developer");
+        return JsonValues.asMap(session.get("developer"));
     }
 
     @Test

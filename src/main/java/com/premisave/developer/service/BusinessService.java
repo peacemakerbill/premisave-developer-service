@@ -8,6 +8,7 @@ import com.premisave.developer.enums.ErrorCode;
 import com.premisave.developer.exception.DeveloperException;
 import com.premisave.developer.model.Developer;
 import com.premisave.developer.repository.DeveloperRepository;
+import com.premisave.developer.util.JsonValues;
 import com.premisave.developer.view.BusinessViews;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -98,10 +99,9 @@ public class BusinessService {
      * Every business of the account with where each application stands. The wallet service is asked for the list, and
      * any business it has for this account that the account does not know yet is added, so the list always matches.
      */
-    @SuppressWarnings("unchecked")
     public Map<String, Object> list(Developer developer) {
         Map<String, Object> data = wallet.listMerchants(developer.getDeveloperId());
-        List<Map<String, Object>> raw = data.get("businesses") instanceof List<?> l ? (List<Map<String, Object>>) l : List.of();
+        List<Map<String, Object>> raw = JsonValues.asMaps(data.get("businesses"));
         boolean changed = false;
         List<Map<String, Object>> views = new ArrayList<>();
         Set<String> listed = new HashSet<>();
@@ -170,11 +170,8 @@ public class BusinessService {
     }
 
     /** The wallet account (an email address) named on the business's application, or null when none is. */
-    @SuppressWarnings("unchecked")
     public String linkedWalletAccount(String businessId) {
-        Object onboarding = wallet.getMerchantView(businessId).get("onboarding");
-        if (!(onboarding instanceof Map<?, ?> m)) return null;
-        Object account = ((Map<String, Object>) m).get("walletAccount");
+        Object account = JsonValues.asMap(wallet.getMerchantView(businessId).get("onboarding")).get("walletAccount");
         return account == null || String.valueOf(account).isBlank() ? null : String.valueOf(account);
     }
 

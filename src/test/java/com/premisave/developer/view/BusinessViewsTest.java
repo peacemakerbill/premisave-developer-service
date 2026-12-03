@@ -1,5 +1,7 @@
 package com.premisave.developer.view;
 
+import com.premisave.developer.util.JsonValues;
+
 import org.junit.jupiter.api.Test;
 
 import java.util.LinkedHashMap;
@@ -39,7 +41,6 @@ class BusinessViewsTest {
         return String.valueOf(((Map<?, ?>) business.get("nextStep")).get("code"));
     }
 
-    @SuppressWarnings("unchecked")
     @Test
     void theBusinessUsesDeveloperWordsAndHidesInternals() {
         Map<String, Object> b = BusinessViews.business(merchant("DRAFT", false, 2, "NOT_ENABLED"));
@@ -49,7 +50,7 @@ class BusinessViewsTest {
         assertEquals("KES", b.get("currency"));
         assertEquals(List.of("CARD"), b.get("paymentMethods"));
         assertEquals(Map.of("sandbox", "ACTIVE", "production", "NOT_ENABLED"), b.get("status"));
-        assertEquals(2, ((Map<String, Object>) ((Map<String, Object>) b.get("limits")).get("production")).get("perTransaction"));
+        assertEquals(2, JsonValues.asMap(JsonValues.asMap(b.get("limits")).get("production")).get("perTransaction"));
         assertFalse(b.containsKey("walletId"));
         assertFalse(b.containsKey("merchantId"));
         assertFalse(b.containsKey("live"));
@@ -92,17 +93,16 @@ class BusinessViewsTest {
         assertNull(b.get("application"));
     }
 
-    @SuppressWarnings("unchecked")
     @Test
     void anOwnerSeesTheApplicationButNotTheAddressesOfTheWalletOwner() {
         Map<String, Object> m = merchant("SUBMITTED", true, 0, "NOT_ENABLED");
-        Map<String, Object> onboarding = new LinkedHashMap<>((Map<String, Object>) m.get("onboarding"));
+        Map<String, Object> onboarding = new LinkedHashMap<>(JsonValues.asMap(m.get("onboarding")));
         onboarding.put("walletAccount", "owner@acme.test");
         onboarding.put("contactEmail", "contact@acme.test");
         m.put("onboarding", onboarding);
         Map<String, Object> b = BusinessViews.business(m);
         assertEquals("OWNER", b.get("access"));
-        Map<String, Object> application = (Map<String, Object>) b.get("application");
+        Map<String, Object> application = JsonValues.asMap(b.get("application"));
         assertEquals("SUBMITTED", application.get("status"));
         assertFalse(application.containsKey("walletAccount"));
         assertFalse(application.containsKey("contactEmail"));

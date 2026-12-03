@@ -14,6 +14,7 @@ import com.premisave.developer.exception.DeveloperException;
 import com.premisave.developer.model.Developer;
 import com.premisave.developer.security.JwtService;
 import com.premisave.developer.security.PasswordHasher;
+import com.premisave.developer.util.JsonValues;
 import com.premisave.developer.util.Usernames;
 import com.premisave.developer.view.DeveloperViews;
 
@@ -75,9 +76,8 @@ class DeveloperServiceTest {
         return (String) service.login(new LoginRequest("jane@example.com", "a long password 1")).get("accessToken");
     }
 
-    @SuppressWarnings("unchecked")
     private static Map<String, Object> developerOf(Map<String, Object> session) {
-        return (Map<String, Object>) session.get("developer");
+        return JsonValues.asMap(session.get("developer"));
     }
 
     /** The stored account for an email address, as the portal sees it. Sign up itself returns no account data. */
